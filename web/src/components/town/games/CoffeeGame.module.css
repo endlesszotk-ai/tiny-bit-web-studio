@@ -1,0 +1,4 @@
+/* Never broken inside: it goes to the next line whole. */
+.phrase {
+  display: inline-block;
+}

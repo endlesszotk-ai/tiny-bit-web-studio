@@ -1,0 +1,122 @@
+/* The coffee shop's career history. Colours are the site's paper tokens
+   (pixel-theme.css), checked for WCAG AA in colorContrast.test.ts. */
+
+.career {
+  display: grid;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.intro {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.blockTitle {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.jobs {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job {
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-left-width: 6px;
+  background: var(--surface-subtle);
+}
+
+.jobTitle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.company {
+  color: var(--ink);
+}
+
+.role {
+  color: var(--accent);
+}
+
+.employment {
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.period {
+  margin: 2px 0 6px;
+  color: var(--amber);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.points {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 8px 24px;
+}
+
+.lists .blockTitle {
+  margin-bottom: 8px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 4px 10px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Secondary way out of the coffee shop to the tech CV. */
+.techCv {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.techCv:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

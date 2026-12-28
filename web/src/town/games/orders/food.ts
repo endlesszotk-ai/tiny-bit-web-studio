@@ -1,0 +1,138 @@
+/** The six kinds of food as pixel pictures, 16 x 14; each has its own outline, not only its own colour. */
+import { OUTLINE } from "../kitArt.ts";
+import type { Dish } from "./logic.ts";
+
+export const FOOD_W = 16;
+export const FOOD_H = 14;
+
+export const FOOD_COLORS: Readonly<Record<string, string>> = {
+  k: OUTLINE,
+  // bowl
+  r: "#d0503f",
+  R: "#f08a70",
+  d: "#8f2f30",
+  // noodles, egg yolk
+  y: "#f6c445",
+  Y: "#ffe58a",
+  // white: rice, plate, cream
+  w: "#ffffff",
+  g: "#cfd6e2",
+  // greens
+  n: "#5fa04a",
+  // tea
+  o: "#e8833a",
+  O: "#ffb066",
+  c: "#dff1f7",
+  // chicken
+  b: "#a85a2a",
+  B: "#d98a48",
+  e: "#6e3418",
+  // ice cream
+  p: "#f59ac0",
+  P: "#ffd0e2",
+  t: "#d9a05a",
+  T: "#a86f32",
+  // fish
+  s: "#4f8fc4",
+  S: "#9cc9ea",
+  D: "#2f5f92",
+};
+
+export const FOOD: Readonly<Record<Dish, readonly string[]>> = {
+  noodles: [
+    "..........kk.kk.",
+    ".........kBkkBk.",
+    "...kkkkkkBkkBk..",
+    "..kYyYyykBkBkk..",
+    ".kyYynnyYkByYyk.",
+    ".kYynnyYyYyYyyk.",
+    "kkkkkkkkkkkkkkkk",
+    "krRRRrrrrrrrrddk",
+    "krRwwrwwrwwrwddk",
+    ".krRrrrrrrrrrdk.",
+    ".kkrrrrrrrrrdkk.",
+    "..kkrrrrrrddkk..",
+    "....kkkkkkkk....",
+    "....kddddddk....",
+  ],
+  rice: [
+    "................",
+    "......kkkk......",
+    "....kkwwwwkk....",
+    "...kwwwwwwwwk...",
+    "..kwwwyyyywwwk..",
+    "..kwwyYYyyywwk..",
+    ".kwwwyYyyyywwgk.",
+    ".kwwwwyyyywwwgk.",
+    ".kgwwwwwwwwwggk.",
+    "kkkkkkkkkkkkkkkk",
+    "kSSssssssssssDDk",
+    ".kksssssssssDkk.",
+    "...kkkkkkkkkk...",
+    "................",
+  ],
+  tea: [
+    "........kk......",
+    ".......krk......",
+    ".......krk......",
+    "...kkkkkrkkkk...",
+    "...kccckrkcck...",
+    "...kOOOkrkook...",
+    "...kOcOkrkcok...",
+    "...kOOoooocok...",
+    "....kOoccook....",
+    "....kOoccook....",
+    "....kOoooook....",
+    "....kOoooook....",
+    ".....kOoook.....",
+    ".....kkkkkk.....",
+  ],
+  chicken: [
+    "................",
+    "....kkkkkk......",
+    "...kBBBBbbkk....",
+    "..kBBwBbbbbek...",
+    ".kBBwBbbbbbbek..",
+    ".kBBBbbbbbbbek..",
+    ".kBbbbbbbbbeek..",
+    ".kbbbbbbbbeek...",
+    "..kbbbbbeeekk...",
+    "...kkkeekkkwwk..",
+    "......kk..kwwkk.",
+    "...........kkwwk",
+    "............kwwk",
+    ".............kk.",
+  ],
+  icecream: [
+    ".....kkkkk......",
+    "....kPPpppk.....",
+    "...kPwPpppppk...",
+    "...kPPppppppk...",
+    "...kpppppppdk...",
+    "...kkpkppkpkk...",
+    "...ktkttktktk...",
+    "...kttTttTttk...",
+    "....ktTttTtk....",
+    "....kttTTttk....",
+    ".....ktTTtk.....",
+    ".....kttttk.....",
+    "......kttk......",
+    ".......kk.......",
+  ],
+  fish: [
+    "................",
+    "......kkkk......",
+    "....kkssDDk...kk",
+    "...kSSSsssskkksk",
+    "..kSSSsssssskssk",
+    ".kSkwSssDsssssDk",
+    ".kSkkSssDssssDk.",
+    "kSSSSsssDsssssDk",
+    ".kwwwwssDssskssk",
+    "..kwwwwwsssk.kDk",
+    "...kkwwwwkk...kk",
+    ".....kkkDDk.....",
+    ".......kkk......",
+    "................",
+  ],
+};

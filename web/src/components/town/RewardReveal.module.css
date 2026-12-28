@@ -1,0 +1,267 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: max(56px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: #1d1a2c;
+  color: #f4ebd8;
+  box-sizing: border-box;
+}
+
+.leave {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(8px, env(safe-area-inset-right));
+  z-index: 2;
+  min-height: 44px;
+  padding: 6px 14px;
+  background: rgba(41, 45, 50, 0.92);
+  border: 3px solid #f4ebd8;
+  border-radius: 6px;
+  color: #f4ebd8;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.leave:focus-visible {
+  outline: 3px solid #d99b59;
+  outline-offset: 2px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 460px;
+  margin: auto 0;
+  text-align: center;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.title {
+  margin: 0;
+  color: #f0b44a;
+  font-family: var(--font-thai-pixel-ui), sans-serif;
+  font-size: clamp(22px, 5vw, 30px);
+  line-height: 1.4;
+}
+
+.line {
+  margin: 0;
+  color: #f4ebd8;
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.spriteCanvas {
+  display: block;
+  width: 288px;
+  height: auto;
+  max-width: 100%;
+  image-rendering: pixelated;
+}
+
+.posterWrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.posterCanvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(260px, 75vw);
+  max-height: 44vh;
+  border-radius: 2px;
+  transform: rotate(-3deg);
+}
+
+.posterStill {
+  transform: none;
+}
+
+.fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.holdText {
+  margin: 0;
+  color: #f4ebd8;
+  font-size: 14px;
+}
+
+.holdImg {
+  display: block;
+  max-width: min(220px, 70vw);
+  height: auto;
+  border: 2px solid #f4ebd8;
+}
+
+.clawWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.clawBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 110px;
+  padding: 16px 24px;
+  overflow: hidden;
+  background: #8a3a24;
+  border: 4px solid #f4ebd8;
+  border-radius: 10px;
+  color: #f4ebd8;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clawBtn:focus-visible {
+  outline: 3px solid #d99b59;
+  outline-offset: 3px;
+}
+
+.clawMarks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.clawLabel {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+.hint {
+  margin: 0;
+  color: #f4ebd8;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  min-height: 44px;
+  min-width: 120px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primaryBtn {
+  background: #d99b59;
+  border: 3px solid #f4ebd8;
+  color: #292d32;
+}
+
+.secondaryBtn {
+  background: #2c2840;
+  border: 3px solid #f4ebd8;
+  color: #f4ebd8;
+}
+
+.primaryBtn:focus-visible,
+.secondaryBtn:focus-visible {
+  outline: 3px solid #f0b44a;
+  outline-offset: 2px;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2c2840;
+  border: 2px solid #f4ebd8;
+  box-sizing: border-box;
+}
+
+.dotActive {
+  background: #f0b44a;
+  border-color: #f0b44a;
+}
+
+@media (max-height: 400px) and (orientation: landscape) {
+  .root {
+    gap: 10px;
+    padding-top: max(48px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .stage {
+    gap: 8px;
+  }
+
+  .spriteCanvas {
+    width: 144px;
+  }
+
+  .posterCanvas {
+    max-height: 36vh;
+  }
+
+  .clawBtn {
+    min-height: 110px;
+  }
+}
+
+@media (max-height: 600px) and (orientation: portrait) {
+  .spriteCanvas {
+    width: 144px;
+  }
+}

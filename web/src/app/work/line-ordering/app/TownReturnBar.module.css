@@ -1,0 +1,45 @@
+/* Warm-paper colours, as the phone-frame page (LineOrderingDemo.module.css). */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 2px solid #292d32;
+  background: #e3d8c3;
+  color: #292d32;
+  font-family: var(--font-sans), sans-serif;
+}
+
+/*
+ * `.bar .back` (0,2,0), not `.back` (0,1,0): this bar sits on the demo page, where
+ * demo.css hands links back to Tailwind with `body:has(.lod-app) :is(a, button, ...)`
+ * (0,1,2) and `body:has(.lod-app) :focus-visible` (0,2,1). A weaker selector here
+ * lost weight 600, line height 1.4 and the focus outline to those rules.
+ */
+.bar .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid #292d32;
+  background: #f4ebd8;
+  color: #292d32;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.bar .back:hover {
+  background: #ffffff;
+}
+
+.bar .back:focus-visible {
+  outline: 3px solid #292d32;
+  outline-offset: 2px;
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.6;
+}

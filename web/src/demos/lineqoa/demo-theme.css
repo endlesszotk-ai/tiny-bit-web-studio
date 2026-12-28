@@ -1,0 +1,28 @@
+/*
+ * LineQoa demo: extra Tailwind colour tokens and custom variants that
+ * line-ordering/demo-theme.css does not define. Scoped to `.lqd-app` so
+ * line-ordering and portfolio pages are unchanged.
+ */
+
+/* The two shapes of a customer page from 1024 px. */
+@custom-variant split {
+  @media (min-width: 1024px) {
+    .lqd-app .customer:not(:has([data-wide])) & {
+      @slot;
+    }
+  }
+}
+@custom-variant wide {
+  @media (min-width: 1024px) {
+    .lqd-app .customer:has([data-wide]) & {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-info-line: var(--info-line);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-line: var(--success-line);
+}

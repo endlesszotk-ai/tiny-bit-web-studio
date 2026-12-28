@@ -1,0 +1,192 @@
+/*
+ * LINE Direct Ordering demo page styles. Loaded only by /work/line-ordering/app.
+ *
+ * Colours are the real app's (endlesszotk-ai/Line-direct-order @ 3aad793,
+ * web/src/app/globals.css), renamed --lod-* and set only on a page that holds
+ * the demo (`body:has(.lod-app)`), so they also reach the bottom sheets the
+ * real screens open on <body>.
+ */
+body:has(.lod-app) {
+  --lod-background: #f6f1e9;
+  --lod-foreground: #26302a;
+  --lod-surface: #ffffff;
+  --lod-surface-muted: #ede5d8;
+  --lod-border-subtle: #e4dacb;
+  --lod-accent: #2f4a3a;
+  --lod-accent-hover: #243a2d;
+  --lod-accent-soft: #e6eadf;
+  --lod-accent-faint: #f1f3ec;
+  --lod-text-muted: #5f5446;
+  --lod-text-subtle: #6f6353;
+  --lod-text-body: #3d4540;
+  --lod-line-strong: #d8c8b4;
+  --lod-line-stronger: #9b8d7a;
+  --lod-divider: #e9e0d2;
+  --lod-brand-line: #b7beb0;
+  --lod-linen: #ede5d8;
+  --lod-beige: #d8c8b4;
+  --lod-taupe: #9b8d7a;
+  --lod-sage: #6e7c61;
+  --lod-sage-strong: #56634b;
+  --lod-matcha: #7a9a4a;
+  --lod-danger: #b91c1c;
+  --lod-danger-strong: #991b1b;
+  --lod-danger-vivid: #dc2626;
+  --lod-danger-soft: #fef2f2;
+  --lod-danger-line: #fca5a5;
+  --lod-warning: #92400e;
+  --lod-warning-soft: #fef3c7;
+  --lod-warning-faint: #fffbeb;
+  --lod-warning-line: #fcd34d;
+  --lod-warning-vivid: #d97706;
+  --lod-info: #075985;
+  --lod-info-soft: #e0f2fe;
+  --lod-success-vivid: #16a34a;
+  --lod-placeholder: #6f6353;
+  /* Drawn sample map (new for the demo; the real app shows OpenStreetMap tiles). */
+  --lod-map-land: #e8e1cf;
+  --lod-map-block: #ddd3bd;
+  --lod-map-building: #cbbda3;
+  --lod-map-building-alt: #c2b195;
+  --lod-map-road: #fbf8f1;
+  --lod-map-main-road: #f2d79f;
+  --lod-map-park: #cad8b1;
+  --lod-map-tree: #8fa772;
+  --lod-map-water: #b5d0dc;
+  --lod-map-label: #5f5446;
+  /* The real app uses Noto Sans Thai and Prompt; the demo uses the font this site already loads. */
+  --lod-font-sans: var(--font-plex-thai), system-ui, sans-serif;
+  --lod-font-display: var(--font-plex-thai), system-ui, sans-serif;
+
+  background-color: var(--lod-background);
+  color: var(--lod-foreground);
+  font-family: var(--lod-font-sans);
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The portfolio styles some plain elements for its own pages; give the demo back the real app's look. */
+body:has(.lod-app) main {
+  min-height: revert-layer;
+  background: revert-layer;
+  color: revert-layer;
+}
+body:has(.lod-app) :focus-visible {
+  outline: revert-layer;
+  outline-offset: revert-layer;
+}
+/*
+ * The portfolio's globals.css sets `a { color: inherit; text-decoration: none }` and
+ * `button, input, select, textarea { color: inherit; font: inherit }` outside any
+ * cascade layer. Unlayered rules beat Tailwind's layered utilities, so without this
+ * every demo button and link lost its own text colour, size and weight (dark text on
+ * the dark green buttons). Hand these back to the Tailwind layers, as in the real app,
+ * whose Tailwind preflight already sets the same inherit defaults.
+ */
+body:has(.lod-app) :is(a, button, input, select, textarea) {
+  color: revert-layer;
+  font: revert-layer;
+}
+body:has(.lod-app) a {
+  text-decoration: revert-layer;
+}
+body:has(.lod-app) ::selection {
+  color: revert-layer;
+  background: revert-layer;
+}
+
+/* iOS zooms the page when a field under 16px gets focus; keep every field at 16px (as in the real app). */
+body:has(.lod-app) input,
+body:has(.lod-app) select,
+body:has(.lod-app) textarea {
+  font-size: 16px !important;
+}
+
+/* Single-line horizontally scrollable chip rows. */
+body:has(.lod-app) .scroll-chips {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+body:has(.lod-app) .scroll-chips::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes lod-sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes lod-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lod-cart-bump {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+}
+body:has(.lod-app) .animate-sheet-up {
+  animation: lod-sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+body:has(.lod-app) .animate-fade-in {
+  animation: lod-fade-in 180ms ease-out both;
+}
+body:has(.lod-app) .animate-cart-bump {
+  animation: lod-cart-bump 320ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.lod-app) *,
+  body:has(.lod-app) *::before,
+  body:has(.lod-app) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Drawn sample map (components/DemoPinMap.tsx). */
+body:has(.lod-app) .lod-map-surface {
+  touch-action: none;
+  background: var(--lod-map-land);
+}
+body:has(.lod-app) .lod-map-surface:focus-visible {
+  outline: 3px solid var(--lod-accent);
+  outline-offset: -3px;
+}
+body:has(.lod-app) .lod-map-land { fill: var(--lod-map-land); }
+body:has(.lod-app) .lod-map-block { fill: var(--lod-map-block); }
+body:has(.lod-app) .lod-map-building { fill: var(--lod-map-building); }
+body:has(.lod-app) .lod-map-building-alt { fill: var(--lod-map-building-alt); }
+body:has(.lod-app) .lod-map-park { fill: var(--lod-map-park); }
+body:has(.lod-app) .lod-map-tree { fill: var(--lod-map-tree); }
+body:has(.lod-app) .lod-map-water { fill: var(--lod-map-water); }
+body:has(.lod-app) .lod-map-road { stroke: var(--lod-map-road); }
+body:has(.lod-app) .lod-map-main-road { stroke: var(--lod-map-main-road); }
+body:has(.lod-app) .lod-map-label,
+body:has(.lod-app) .lod-map-shop-label {
+  fill: var(--lod-map-label);
+  font-size: 13px;
+  font-weight: 600;
+}
+body:has(.lod-app) .lod-map-shop { fill: var(--lod-accent); }
+body:has(.lod-app) .lod-map-shop-cup { fill: var(--lod-surface); }
+body:has(.lod-app) .lod-map-shop-steam {
+  fill: none;
+  stroke: var(--lod-surface);
+  stroke-width: 2;
+  stroke-linecap: round;
+}

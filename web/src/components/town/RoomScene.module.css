@@ -1,0 +1,27 @@
+/* The walk-in rooms. Everything else is shared with TownScene.module.css. */
+
+/* Two parts so it beats the town's green `.root` background. */
+div.scene {
+  background: #120c14;
+}
+
+/* HUD buttons, on top of the town's `.homeLink`. */
+.hudButton {
+  min-height: 44px;
+}
+
+/* Only the first button is pushed to the right; the next one sits beside it. */
+.hudButton ~ .hudButton {
+  margin-left: 0;
+}
+
+/*
+ * A phone held sideways has no room above the touch controls, so the text box
+ * stands between the stick and the A/B buttons, as the town's guide does.
+ */
+@media (any-pointer: coarse) and (orientation: landscape) and (max-height: 480px) {
+  .scene .talk {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(720px, calc(100% - 320px));
+  }
+}

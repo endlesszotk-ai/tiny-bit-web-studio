@@ -1,0 +1,257 @@
+/* Touch controls: every size is in control units (--u, set on the town root). */
+.root {
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+/* Only where a finger can use them, a laptop's touch screen included (Owner 2026-12-25). */
+@media (any-pointer: coarse) {
+  .root {
+    display: flex;
+  }
+}
+
+/* Floating stick: the base appears under the thumb anywhere in this zone. */
+.zone {
+  position: relative;
+  /* 200u wide so stick zone + fight buttons (258u) fit a 360px phone (Owner 2026-12-19 controls). */
+  width: calc(200 * var(--u));
+  height: calc(260 * var(--u));
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.stickBase {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(157 * var(--u));
+  height: calc(157 * var(--u));
+  margin-left: calc(-78.5 * var(--u));
+  margin-top: calc(-78.5 * var(--u));
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: rgba(41, 45, 50, 0.88);
+  border: 2px solid rgba(244, 235, 216, 0.8);
+  opacity: 0.45;
+}
+
+.zone[data-active] .stickBase {
+  opacity: 1;
+}
+
+.stickKnob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(67 * var(--u));
+  height: calc(67 * var(--u));
+  margin-left: calc(-33.5 * var(--u));
+  margin-top: calc(-33.5 * var(--u));
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: rgba(41, 45, 50, 0.88);
+  border: 2px solid rgba(244, 235, 216, 0.8);
+}
+
+.zone[data-active] .stickKnob {
+  background: rgba(217, 155, 89, 0.6);
+}
+
+/* Round buttons */
+.btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: rgba(41, 45, 50, 0.88);
+  color: #f4ebd8;
+  border: 2px solid rgba(244, 235, 216, 0.8);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-thai-pixel), sans-serif;
+}
+
+.btn:active {
+  background: rgba(217, 155, 89, 0.6);
+}
+
+.labelBig {
+  font-size: calc(26 * var(--u));
+  font-weight: bold;
+  line-height: 1;
+  position: relative;
+}
+
+.labelSmall {
+  font-size: calc(31 * var(--u));
+  line-height: 1;
+  position: relative;
+}
+
+/* Not fighting: A and B */
+.ab {
+  position: relative;
+  width: calc(192 * var(--u));
+  height: calc(160 * var(--u));
+}
+
+.btnA {
+  width: calc(86 * var(--u));
+  height: calc(86 * var(--u));
+  right: 0;
+  top: 0;
+}
+
+.btnB {
+  width: calc(86 * var(--u));
+  height: calc(86 * var(--u));
+  right: calc(99 * var(--u));
+  top: calc(64 * var(--u));
+}
+
+/* Fighting: attack, dash, dodge */
+.combat {
+  position: relative;
+  width: calc(258 * var(--u));
+  height: calc(258 * var(--u));
+}
+
+.attack {
+  width: calc(157 * var(--u));
+  height: calc(157 * var(--u));
+  right: 0;
+  bottom: 0;
+  opacity: calc(0.55 + 0.45 * var(--ready, 1));
+}
+
+.dash {
+  width: calc(92 * var(--u));
+  height: calc(92 * var(--u));
+  right: calc(32 * var(--u));
+  bottom: calc(165 * var(--u));
+}
+
+.dodge {
+  width: calc(92 * var(--u));
+  height: calc(92 * var(--u));
+  right: calc(165 * var(--u));
+  bottom: calc(60 * var(--u));
+}
+
+.icon {
+  width: 55%;
+  height: 55%;
+  pointer-events: none;
+}
+
+/* Charge ring around the attack button, hidden while --charge is 0 */
+.chargeRing {
+  position: absolute;
+  inset: calc(-6 * var(--u));
+  /* An svg is a replaced element: inset alone does not stretch it. */
+  width: calc(100% + 12 * var(--u));
+  height: calc(100% + 12 * var(--u));
+  pointer-events: none;
+  transform: rotate(-90deg);
+  opacity: calc(var(--charge, 0) * 1000);
+}
+
+.chargeRing circle {
+  stroke: #d99b59;
+  stroke-dasharray: 1px 1px;
+  stroke-dashoffset: calc((1 - var(--charge, 0)) * 1px);
+}
+
+/* Cooldown overlay on dash and dodge: dark wedge for the time still remaining */
+.cool {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: rotate(-90deg);
+  opacity: calc((1 - var(--ready, 1)) * 1000);
+}
+
+.cool circle {
+  stroke: rgba(41, 45, 50, 0.75);
+  stroke-dasharray: 1px 1px;
+  stroke-dashoffset: calc(var(--ready, 1) * 1px);
+}
+
+/* What Jai's drill speaks of; the weapon has the ring alone, an arrow would hide the dash above it. */
+.btn[data-point] {
+  outline: 4px solid #f6d46a;
+  outline-offset: 3px;
+}
+
+/* The resting stick's own size, without its faintness. */
+.stickPoint {
+  position: absolute;
+  top: calc(50% - 78.5 * var(--u));
+  left: 50%;
+  pointer-events: none;
+}
+
+.arrow {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  fill: #f6d46a;
+  stroke: #1c1222;
+  stroke-width: 1;
+  paint-order: stroke;
+  animation: point 1s steps(2) infinite;
+}
+
+@keyframes point {
+  50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow { animation: none; }
+}
+
+/* Smaller stick on 320px phones so it covers less of the lower-left corner. */
+@media (max-width: 340px) {
+  .zone {
+    width: calc(176 * var(--u));
+    height: calc(232 * var(--u));
+  }
+
+  .stickBase {
+    width: calc(132 * var(--u));
+    height: calc(132 * var(--u));
+    margin-left: calc(-66 * var(--u));
+    margin-top: calc(-66 * var(--u));
+  }
+
+  .stickKnob {
+    width: calc(56 * var(--u));
+    height: calc(56 * var(--u));
+    margin-left: calc(-28 * var(--u));
+    margin-top: calc(-28 * var(--u));
+  }
+
+  .stickPoint {
+    top: calc(50% - 66 * var(--u));
+  }
+}

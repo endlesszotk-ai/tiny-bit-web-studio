@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+web/.next/
+web/out/
+
+# production
+web/build/
+
+# local env files
+.env
+.env.*
+!.env.example
+
+# TypeScript
+web/next-env.d.ts
+web/*.tsbuildinfo
+
+# editor and OS
+.DS_Store
+.vscode/
+.idea/
+__pycache__/

@@ -1,0 +1,46 @@
+/*
+ * LINE Direct Ordering demo: Tailwind colour names used by the ported screens.
+ *
+ * The real app maps these names to its own :root colours. Here they point to
+ * --lod-* variables that exist only on the demo page (see demo.css), so the
+ * portfolio's own colours and variables stay untouched. Only the demo's files
+ * use these class names.
+ */
+@theme inline {
+  --color-background: var(--lod-background);
+  --color-foreground: var(--lod-foreground);
+  --color-brand: var(--lod-accent);
+  --color-brand-hover: var(--lod-accent-hover);
+  --color-brand-soft: var(--lod-accent-soft);
+  --color-brand-faint: var(--lod-accent-faint);
+  --color-surface-muted: var(--lod-surface-muted);
+  --color-border-subtle: var(--lod-border-subtle);
+  --color-muted-foreground: var(--lod-text-muted);
+  --color-subtle-foreground: var(--lod-text-subtle);
+  --color-body-foreground: var(--lod-text-body);
+  --color-border-strong: var(--lod-line-strong);
+  --color-border-stronger: var(--lod-line-stronger);
+  --color-divider: var(--lod-divider);
+  --color-brand-border: var(--lod-brand-line);
+  --color-linen: var(--lod-linen);
+  --color-beige: var(--lod-beige);
+  --color-taupe: var(--lod-taupe);
+  --color-sage: var(--lod-sage);
+  --color-sage-strong: var(--lod-sage-strong);
+  --color-matcha: var(--lod-matcha);
+  --color-danger: var(--lod-danger);
+  --color-danger-strong: var(--lod-danger-strong);
+  --color-danger-vivid: var(--lod-danger-vivid);
+  --color-danger-soft: var(--lod-danger-soft);
+  --color-danger-line: var(--lod-danger-line);
+  --color-warning: var(--lod-warning);
+  --color-warning-soft: var(--lod-warning-soft);
+  --color-warning-faint: var(--lod-warning-faint);
+  --color-warning-line: var(--lod-warning-line);
+  --color-warning-vivid: var(--lod-warning-vivid);
+  --color-info: var(--lod-info);
+  --color-info-soft: var(--lod-info-soft);
+  --color-success-vivid: var(--lod-success-vivid);
+  --color-placeholder: var(--lod-placeholder);
+  --font-display: var(--lod-font-display);
+}

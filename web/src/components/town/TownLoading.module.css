@@ -1,0 +1,139 @@
+/* Lab town loading screen. Paper Cream / Ink Charcoal / Retro Amber. */
+
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #292d32;
+  color: #f4ebd8;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.box {
+  width: min(420px, 100%);
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-family: var(--font-thai-pixel-ui, var(--font-sans));
+  font-size: clamp(20px, 6vw, 28px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #f4ebd8;
+}
+
+.studio {
+  display: block;
+  font-size: 0.75em;
+  color: #d99b59;
+}
+
+.tagline {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f4ebd8;
+}
+
+.bar {
+  height: 18px;
+  padding: 3px;
+  border: 2px solid #f4ebd8;
+  background: #1d2024;
+}
+
+.fill {
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #d99b59 0 10px, #c68848 10px 12px);
+  transition: width 120ms linear;
+}
+
+.noEase {
+  transition: none;
+}
+
+.line {
+  min-height: 1.7em;
+  margin: 12px 0 18px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.skip,
+.listLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 2px solid rgba(244, 235, 216, 0.7);
+  border-radius: 4px;
+  background: transparent;
+  color: #f4ebd8;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.listLink {
+  text-decoration: none;
+}
+
+.skip:focus-visible,
+.listLink:focus-visible {
+  outline: 3px solid #d99b59;
+  outline-offset: 2px;
+}
+
+/* Sound choice: on by default; the filled dot and the colour both show it. */
+.sound {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+
+.soundBtn {
+  min-width: 112px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 2px solid rgba(244, 235, 216, 0.55);
+  border-radius: 4px;
+  background: transparent;
+  color: #f4ebd8;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.soundActive {
+  border-color: #d99b59;
+  background: rgba(217, 155, 89, 0.22);
+}
+
+.soundBtn:focus-visible {
+  outline: 3px solid #d99b59;
+  outline-offset: 2px;
+}

@@ -1,0 +1,285 @@
+/* Top-left, under the top bar (same 52px offset the hero select leaves): the bar, then the notice. */
+.top {
+  position: absolute;
+  z-index: 5;
+  top: calc(max(8px, env(safe-area-inset-top)) + 52px);
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: calc(100vw - 16px);
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-sizing: border-box;
+  pointer-events: auto;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  background: rgba(41, 45, 50, 0.92);
+  border: 2px solid #f4ebd8;
+  border-radius: 4px;
+  color: #f4ebd8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.name {
+  font-family: var(--pixel-font, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #d99b59;
+}
+
+.exit {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+  background: transparent;
+  border: 0;
+  color: #f4ebd8;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exit:hover,
+.exit:focus-visible {
+  outline: 2px solid #d99b59;
+  outline-offset: 2px;
+}
+
+/* The warrior's shields sit on their own row above the hearts (Owner, 2026-12-18). */
+.meters {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.hearts {
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: #f4ebd8;
+}
+
+/* Muted green on the dark bar is about 3.8:1, enough for large glyphs. */
+.shields {
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: #758c69;
+}
+
+/* Small phones: the bar (374 px) wrapped "ออกจากเควส" to a second row; tighter gaps keep one row, taps stay 44 px. */
+@media (max-width: 389px) {
+  .bar { gap: 4px; padding: 2px 4px; }
+  .exit { padding: 0 6px; }
+}
+
+/* The smallest phones: without the name the bar and Jai's line leave the hero in view. */
+@media (max-width: 339px) {
+  .name { display: none; }
+}
+
+/* DEFEAT: centred card, same solid backing as the bar. */
+.defeat {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(340px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 16px 20px;
+  background: rgba(41, 45, 50, 0.96);
+  border: 2px solid #f4ebd8;
+  border-radius: 4px;
+  text-align: center;
+  color: #f4ebd8;
+}
+
+.defeatTitle {
+  margin: 0 0 8px;
+  font-family: var(--pixel-font, monospace);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #d99b59;
+}
+
+.pauseTitle {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.bossLeft {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* What is left of the boss; the words under it say it too. */
+.bossLeftBar {
+  display: block;
+  height: 10px;
+  border: 2px solid #f4ebd8;
+  border-radius: 2px;
+}
+
+.bossLeftBar > span {
+  display: block;
+  height: 100%;
+  background: #d99b59;
+}
+
+.tip {
+  margin: 8px 0 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.primary {
+  width: 100%;
+  min-height: 52px;
+  background: #d99b59;
+  border: 2px solid #f4ebd8;
+  border-radius: 4px;
+  color: #292d32;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.primary:hover,
+.primary:focus-visible {
+  outline: 2px solid #f4ebd8;
+  outline-offset: 2px;
+}
+
+.defeatActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+}
+
+.defeatActions .exit {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* The boss is down: the words across the screen until the badge opens, under the bar and above the bursting boss. */
+.win {
+  position: absolute;
+  z-index: 6;
+  top: max(calc(max(8px, env(safe-area-inset-top)) + 112px), 16%);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 18px 8px;
+  background: rgba(41, 45, 50, 0.92);
+  border: solid #d99b59;
+  border-width: 4px 0;
+  color: #f4ebd8;
+  font-family: var(--pixel-font, monospace);
+  font-size: clamp(17px, 5.2vw, 40px);
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+  animation: win-in 0.24s steps(4) both;
+}
+
+@keyframes win-in {
+  from {
+    transform: scaleY(0.1);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win {
+    animation: none;
+  }
+}
+
+/* One status line under the bar: takes no pointer or keys, never over the pad. */
+.notice {
+  max-width: min(420px, 100%);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px 8px;
+  background: rgba(41, 45, 50, 0.92);
+  border: 2px solid #d99b59;
+  border-radius: 4px;
+  color: #f4ebd8;
+  font-size: 13px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.notice:empty {
+  display: none;
+}
+
+/* Jai's drill before the first fight: his words, and the way past them. */
+.drill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 420px;
+  max-width: 100%;
+  min-height: 84px;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  background: rgba(41, 45, 50, 0.96);
+  border: 2px solid #d99b59;
+  border-radius: 4px;
+  color: #f4ebd8;
+  pointer-events: auto;
+}
+
+.drill p {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.drillFace,
+.drillFace > * {
+  flex: none;
+  display: block;
+  width: 60px;
+  height: 50px;
+}
+
+.drillButtons {
+  flex: none;
+}
+
+.drill .primary {
+  min-width: 72px;
+  margin: 0;
+  padding: 0 10px;
+}
+
+@media (max-width: 389px), (max-height: 480px) {
+  .drill { gap: 6px; min-height: 64px; padding: 4px 6px; }
+  .drill p { font-size: 15px; line-height: 1.5; }
+}
+
+@media (max-width: 339px) {
+  .drillFace { display: none; }
+}

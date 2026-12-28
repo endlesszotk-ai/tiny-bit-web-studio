@@ -1,0 +1,195 @@
+/*
+ * The grid needs every pixel of a phone's width and height: no margin beside
+ * the picture, a short panel, and all the buttons on one line.
+ */
+dialog:has(.band) > div > div:first-child {
+  margin: 0;
+}
+
+div:has(> .band) {
+  min-height: 0;
+}
+
+div:has(> .band) + div {
+  flex-direction: row;
+  justify-content: center;
+  gap: 6px;
+  min-height: 0;
+}
+
+div:has(> .band) + div > button {
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
+div:has(> .band) + div > button:first-child {
+  flex: 1;
+  width: auto;
+}
+
+.band {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Three short lines, the most it ever says. */
+  min-height: 76px;
+}
+
+/* Five wishes and a line, as tall in the party as before it. */
+.tall {
+  min-height: 124px;
+}
+
+/* Jai's words stand above; the tabs, if any, are all that is left here. */
+.guided {
+  min-height: 0;
+}
+
+/* And they take no more room than the words of the game, or the picture would shrink a whole step. */
+div:has(> .guided) > [data-guide] {
+  min-height: 76px;
+  margin: 0;
+  padding: 3px 8px;
+}
+
+div:has(> .guided) > [data-guide] p:first-child {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+/* Two short lines on a button leave the big one its words. */
+@media (max-width: 439px) {
+  div:has(> .band) + div > button {
+    width: min-content;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  div:has(> .band) + div > button:first-child {
+    font-size: 15px;
+  }
+}
+
+/* After the song, the last of four has the longest words: two lines, not four. */
+@media (min-width: 360px) and (max-width: 439px) {
+  div:has(> .band) + div > button:nth-child(4):last-child {
+    min-width: 80px;
+  }
+}
+
+/* A phone on its side: the big button on a line of its own. */
+@media (max-height: 480px) and (orientation: landscape) {
+  div:has(> .band) + div {
+    flex-wrap: wrap;
+  }
+
+  div:has(> .band) + div > button {
+    font-size: 14px;
+  }
+
+  div:has(> .band) + div > button:first-child {
+    flex: 1 0 100%;
+    max-width: none;
+    min-height: 56px;
+    font-size: 20px;
+  }
+}
+
+/* The smallest of them: the four small buttons still share one line. */
+@media (max-height: 480px) and (max-width: 639px) and (orientation: landscape) {
+  div:has(> .band) + div {
+    gap: 4px;
+  }
+
+  div:has(> .band) + div > button:not(:first-child) {
+    padding-right: 4px;
+    padding-left: 4px;
+    font-size: 13px;
+  }
+}
+
+.theme {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--amber-bright);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.theme:focus-visible {
+  outline: 3px solid var(--amber-bright);
+  outline-offset: 2px;
+}
+
+.list {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+}
+
+.asked,
+.asked strong {
+  color: var(--amber-bright);
+}
+
+.wish {
+  font-size: 16px;
+}
+
+.wish strong {
+  color: var(--amber-bright);
+}
+
+.line {
+  min-height: 1.7em;
+  font-size: 13px;
+}
+
+.full {
+  color: var(--amber-bright);
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.stamp {
+  color: var(--amber-bright);
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.tabs button {
+  flex: 0 1 140px;
+  min-height: 44px;
+  border: 2px solid var(--pixel-paper-cream);
+  border-radius: 4px;
+  background: var(--obsidian);
+  color: var(--pixel-paper-cream);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabs button[aria-pressed="true"] {
+  border-color: var(--amber-bright);
+  color: var(--amber-bright);
+}
+
+.tabs button:focus-visible {
+  outline: 3px solid var(--amber-bright);
+  outline-offset: 2px;
+}

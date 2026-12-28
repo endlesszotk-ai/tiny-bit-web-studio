@@ -1,0 +1,341 @@
+PROVENANCE & PUBLIC DOMAIN VERIFICATION
+=======================================
+Deck: Rider-Waite-Smith Tarot Deck (1909 First Edition, 'Roses & Lilies')
+Illustrator: Pamela Colman Smith (1878-1951)
+Author / Director: Arthur Edward Waite (1857-1942)
+Original Publisher: William Rider & Son, London, December 1909
+Copyright Status: Public Domain (PD-US-expired / PD-old-70-expired).
+  - Published in 1909 (pre-1930 in the US; Pamela Colman Smith died in 1951, >70 years ago).
+  - Sourced exclusively from original 1909 'Roses & Lilies' deck scans on Wikimedia Commons.
+  - NO 1990 Universal Waite recolors or copyrighted modern editions were used.
+Wikimedia Commons Category:
+  https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck_(Roses_%26_Lilies)
+
+Card Back (Index 78): Original procedural pixel art (night sky + 180-deg symmetric stars).
+
+CUSTOM PIXEL ART OVERRIDES (5 CARDS)
+------------------------------------
+To maximize legibility at 48x80 px on 320px mobile viewports, 5 high-density cards
+were replaced with custom-generated 16-bit RPG pixel art quantized to the exact
+same 24-color palette and framed with the original 3px border + 5x5 suit icon:
+  - [03] 03_the_empress (major)
+  - [20] 20_judgement (major)
+  - [41] cups_06_six (cups)
+  - [73] pentacles_10_ten (pentacles)
+  - [77] pentacles_14_king (pentacles)
+All remaining 73 cards are derived directly from the 1909 Public Domain scans below.
+
+INDIVIDUAL CARD SOURCE URLS (78 / 78 VERIFIED UNIQUE SCANS)
+-----------------------------------------------------------
+[00] 00_the_fool (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_00_Fool.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/6/6e/RWS1909_-_00_Fool.jpeg
+     Orig Size    : 825x1429 | SHA1: 287b2042278e1eff5066a6cef115a1a409384add
+[01] 01_the_magician (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_01_Magician.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/b/b0/RWS1909_-_01_Magician.jpeg
+     Orig Size    : 849x1429 | SHA1: 631db8c7e7f5a258637f9f3933fbefe861672385
+[02] 02_the_high_priestess (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_02_High_Priestess.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/2/26/RWS1909_-_02_High_Priestess.jpeg
+     Orig Size    : 819x1451 | SHA1: 672876c94d85b74c15c5421af9ef70ea7f1d7a70
+[03] 03_the_empress (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/7/70/RWS1909_-_03_Empress.jpeg
+     Orig Size    : 860x1455 | SHA1: 765a2bf614970581a46cd7094a8d74cce20c6d42
+[04] 04_the_emperor (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/b/b4/RWS1909_-_04_Emperor.jpeg
+     Orig Size    : 816x1417 | SHA1: e8325d99312ed62ddac51dbd4948491637a6c142
+[05] 05_the_hierophant (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_05_Hierophant.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/7/70/RWS1909_-_05_Hierophant.jpeg
+     Orig Size    : 832x1416 | SHA1: c35324e6a9b6cdf12929b4ff7ca7f7fe6040ff83
+[06] 06_the_lovers (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_06_Lovers.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/8/87/RWS1909_-_06_Lovers.jpeg
+     Orig Size    : 814x1430 | SHA1: 1d65ad5c64962e5633949d306367962a93f7bf82
+[07] 07_the_chariot (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_07_Chariot.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/a/aa/RWS1909_-_07_Chariot.jpeg
+     Orig Size    : 838x1441 | SHA1: 0323c1e2bcdef5b769cce22b0aee5ffc4d13460e
+[08] 08_strength (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_08_Strength.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/2/29/RWS1909_-_08_Strength.jpeg
+     Orig Size    : 817x1413 | SHA1: 129287de0ff801086720ef2ade2c1b943be1e390
+[09] 09_the_hermit (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_09_Hermit.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/2/28/RWS1909_-_09_Hermit.jpeg
+     Orig Size    : 842x1424 | SHA1: d5ec9f2644aeef10602dd76159275b4a52fa8bc6
+[10] 10_wheel_of_fortune (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_10_Wheel_of_Fortune.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/8/8a/RWS1909_-_10_Wheel_of_Fortune.jpeg
+     Orig Size    : 814x1437 | SHA1: aed5a856b71a0403d896d722691c83ef17642afb
+[11] 11_justice (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_11_Justice.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/4/4f/RWS1909_-_11_Justice.jpeg
+     Orig Size    : 828x1441 | SHA1: 64765d67ac8451b326a7a4ff8e3828f1bd4311ec
+[12] 12_the_hanged_man (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_12_Hanged_Man.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/a/ab/RWS1909_-_12_Hanged_Man.jpeg
+     Orig Size    : 812x1423 | SHA1: febc002a69b63c07fd4251b1879655b97caf89e5
+[13] 13_death (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_13_Death.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/e/e9/RWS1909_-_13_Death.jpeg
+     Orig Size    : 831x1424 | SHA1: dcbbc5c8c3aa74ea1696221e5fb0e5c074f1a4b6
+[14] 14_temperance (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_14_Temperance.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/9/9e/RWS1909_-_14_Temperance.jpeg
+     Orig Size    : 826x1433 | SHA1: 09c8636d8b45624b54bee550cfaad6f241facdd9
+[15] 15_the_devil (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_15_Devil.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/2/26/RWS1909_-_15_Devil.jpeg
+     Orig Size    : 849x1453 | SHA1: b793a370055a9d8747c2d7160b9b6e0a6f1ac60e
+[16] 16_the_tower (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_16_Tower.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/2/2a/RWS1909_-_16_Tower.jpeg
+     Orig Size    : 814x1424 | SHA1: ee4db996b152b43ea975fa00827b91cd23c3f6a5
+[17] 17_the_star (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_17_Star.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/4/44/RWS1909_-_17_Star.jpeg
+     Orig Size    : 839x1421 | SHA1: 8fe3ff3e770ebd930ff381524a533d159a602d9a
+[18] 18_the_moon (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_18_Moon.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/3/3d/RWS1909_-_18_Moon.jpeg
+     Orig Size    : 814x1441 | SHA1: e93a590ffb090fd1d065aae8df3d84521662fe70
+[19] 19_the_sun (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_19_Sun.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/e/e1/RWS1909_-_19_Sun.jpeg
+     Orig Size    : 848x1459 | SHA1: 256223bdc71483816a85d6ecd90848865eecd830
+[20] 20_judgement (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_20_Judgement.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/8/8b/RWS1909_-_20_Judgement.jpeg
+     Orig Size    : 832x1421 | SHA1: 01c0116793f940a6419bcea94cd4dc2e2ccbc2cb
+[21] 21_the_world (major)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_21_World.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/a/a4/RWS1909_-_21_World.jpeg
+     Orig Size    : 833x1418 | SHA1: 30bda621ac0788351812ee32dba33ebfd98ad8c1
+[22] wands_01_ace (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_01.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/e/ee/RWS1909_-_Wands_01.jpeg
+     Orig Size    : 815x1448 | SHA1: 2a6abe97af731ea48dc6d9c2d32eccb0e31381ad
+[23] wands_02_two (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_02.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/0/06/RWS1909_-_Wands_02.jpeg
+     Orig Size    : 844x1435 | SHA1: 8996d54b2ddf63403405ff651274315cbcd36592
+[24] wands_03_three (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_03.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/5/50/RWS1909_-_Wands_03.jpeg
+     Orig Size    : 816x1414 | SHA1: d057c4173044c69b083c9f72c05db86249fcf2d4
+[25] wands_04_four (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_04.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/b/b5/RWS1909_-_Wands_04.jpeg
+     Orig Size    : 836x1428 | SHA1: be796bf88a4db62f95ea829450250530739362cc
+[26] wands_05_five (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_05.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/7/79/RWS1909_-_Wands_05.jpeg
+     Orig Size    : 815x1438 | SHA1: cc7ef5a5fe39c1c6accc417059d74f37ffa13e54
+[27] wands_06_six (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_06.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/2/2c/RWS1909_-_Wands_06.jpeg
+     Orig Size    : 843x1445 | SHA1: b0f94ceb1412f2e44380988bb0bc7c78ab690043
+[28] wands_07_seven (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_07.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/1/18/RWS1909_-_Wands_07.jpeg
+     Orig Size    : 821x1425 | SHA1: 62b66676acc61f82decd75b3456377450f483d50
+[29] wands_08_eight (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_08.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/7/7e/RWS1909_-_Wands_08.jpeg
+     Orig Size    : 840x1425 | SHA1: c14ce9e3a5b996145e218a231fc4381c429ef4e6
+[30] wands_09_nine (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_09.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/5/55/RWS1909_-_Wands_09.jpeg
+     Orig Size    : 819x1434 | SHA1: 1a9c12d8bfbcbb7de4744db0ee6e56fb8bc8a240
+[31] wands_10_ten (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_10.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/8/80/RWS1909_-_Wands_10.jpeg
+     Orig Size    : 839x1439 | SHA1: da85c787b930fd75cff0e5c322733917e5facdaa
+[32] wands_11_page (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_11.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/b/bd/RWS1909_-_Wands_11.jpeg
+     Orig Size    : 820x1423 | SHA1: 596049095199989193bd97a6687bb9a10e67b8f4
+[33] wands_12_knight (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_12.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/7/77/RWS1909_-_Wands_12.jpeg
+     Orig Size    : 833x1415 | SHA1: 748838398108af84c8346a94b1aa3fdcb3ceb1a0
+[34] wands_13_queen (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_13.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/5/50/RWS1909_-_Wands_13.jpeg
+     Orig Size    : 822x1446 | SHA1: 11f1e480eca9badc28582a21f8b5c6f9353a3820
+[35] wands_14_king (wands)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_14.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/6/62/RWS1909_-_Wands_14.jpeg
+     Orig Size    : 851x1441 | SHA1: 86a68253d0fbf38c2d82281bd434ae5844b6722c
+[36] cups_01_ace (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_01.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/9/92/RWS1909_-_Cups_01.jpeg
+     Orig Size    : 816x1418 | SHA1: a61029604527a63ab98d6544db94ea18ede16166
+[37] cups_02_two (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_02.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/4/47/RWS1909_-_Cups_02.jpeg
+     Orig Size    : 833x1413 | SHA1: 1098be1e1118675abd630e26d06ff32dc2d9d339
+[38] cups_03_three (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_03.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/0/01/RWS1909_-_Cups_03.jpeg
+     Orig Size    : 818x1448 | SHA1: cc8a792e6f974fbdd83616b2b02db0ada977ddb8
+[39] cups_04_four (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_04.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/a/a6/RWS1909_-_Cups_04.jpeg
+     Orig Size    : 839x1433 | SHA1: 33e65a2df226fa908508c99628ca3e47a66afa43
+[40] cups_05_five (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_05.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/1/15/RWS1909_-_Cups_05.jpeg
+     Orig Size    : 818x1430 | SHA1: 638fa67baf2647e11b1f7a773999623b5257ce01
+[41] cups_06_six (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_06.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/6/68/RWS1909_-_Cups_06.jpeg
+     Orig Size    : 834x1424 | SHA1: 1596149448f8a9ebce9eafeaa4b5735d37257309
+[42] cups_07_seven (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_07.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/b/bb/RWS1909_-_Cups_07.jpeg
+     Orig Size    : 817x1451 | SHA1: ff9a9ff2a9c5f03bbc67c2e283c32e2dccdcb4e7
+[43] cups_08_eight (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_08.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/f/f9/RWS1909_-_Cups_08.jpeg
+     Orig Size    : 830x1438 | SHA1: 7c97829e6fe0d84d7f22b530d976f15b815639a9
+[44] cups_09_nine (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_09.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/d/df/RWS1909_-_Cups_09.jpeg
+     Orig Size    : 818x1421 | SHA1: c0154ff5872aa37582669930ecaa992be460c11b
+[45] cups_10_ten (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_10.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/0/0b/RWS1909_-_Cups_10.jpeg
+     Orig Size    : 841x1420 | SHA1: 918e59c520aedff119e1b404ea24ed67ada227e1
+[46] cups_11_page (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_11.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/d/d4/RWS1909_-_Cups_11.jpeg
+     Orig Size    : 817x1436 | SHA1: 3a51d2e1b0cf4115485136a9f818ee4f37c4e201
+[47] cups_12_knight (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_12.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/0/06/RWS1909_-_Cups_12.jpeg
+     Orig Size    : 836x1436 | SHA1: 227eaddf702f27ae24053ba81a09425629ba6013
+[48] cups_13_queen (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_13.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/9/91/RWS1909_-_Cups_13.jpeg
+     Orig Size    : 820x1425 | SHA1: 18eadde622eadbd4ac8c97f74a79fc6a2a48068a
+[49] cups_14_king (cups)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_14.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/b/be/RWS1909_-_Cups_14.jpeg
+     Orig Size    : 838x1424 | SHA1: e13c60e05de19ce5884d800a52aa0095eb39e4e1
+[50] swords_01_ace (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_01.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/8/87/RWS1909_-_Swords_01.jpeg
+     Orig Size    : 826x1443 | SHA1: cf270e15237246403254bf1b3a766ae94c49f253
+[51] swords_02_two (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_02.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/d/da/RWS1909_-_Swords_02.jpeg
+     Orig Size    : 839x1432 | SHA1: 2d9586f8da5e70a9e5d888b969745a478bc8a87c
+[52] swords_03_three (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_03.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/0/01/RWS1909_-_Swords_03.jpeg
+     Orig Size    : 818x1418 | SHA1: b52a95f47bbe613f7bcd52253173edffb54a3bd0
+[53] swords_04_four (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_04.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/d/d9/RWS1909_-_Swords_04.jpeg
+     Orig Size    : 834x1418 | SHA1: 00885a5e82a50798bf4741fd8b8b2be3b4976d26
+[54] swords_05_five (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_05.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/b/bb/RWS1909_-_Swords_05.jpeg
+     Orig Size    : 816x1434 | SHA1: a9000d217da7f818f0311afbf2ca7fd5975e6249
+[55] swords_06_six (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_06.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/a/a6/RWS1909_-_Swords_06.jpeg
+     Orig Size    : 842x1440 | SHA1: 408f6a2dd6ab0a8aa51a8e7ce606f3627679e383
+[56] swords_07_seven (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_07.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/2/26/RWS1909_-_Swords_07.jpeg
+     Orig Size    : 816x1433 | SHA1: 984b59af83c82ce361bb1ef9a7259b363fdf1c4a
+[57] swords_08_eight (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_08.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/f/f7/RWS1909_-_Swords_08.jpeg
+     Orig Size    : 838x1428 | SHA1: 07d70c55a3095a8f8a6879b87a0af7a6f9a46a4b
+[58] swords_09_nine (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_09.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/a/a5/RWS1909_-_Swords_09.jpeg
+     Orig Size    : 817x1453 | SHA1: d16c54558b5e8ff01e4a6aae84cac22696d993f4
+[59] swords_10_ten (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_10.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/e/eb/RWS1909_-_Swords_10.jpeg
+     Orig Size    : 846x1453 | SHA1: 7dbccb1863a686e33332a138ba738e7fa61e981a
+[60] swords_11_page (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_11.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/0/0b/RWS1909_-_Swords_11.jpeg
+     Orig Size    : 818x1430 | SHA1: 768347cafa77e469ea980625a882f0c7deeea15b
+[61] swords_12_knight (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_12.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/d/d3/RWS1909_-_Swords_12.jpeg
+     Orig Size    : 837x1419 | SHA1: fde92a3d799458dc155e20395a5af2ea97e8aa55
+[62] swords_13_queen (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_13.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/f/fd/RWS1909_-_Swords_13.jpeg
+     Orig Size    : 819x1452 | SHA1: 0264b7ef785ef66b13a05f876d20f59525332a79
+[63] swords_14_king (swords)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_14.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/f/f4/RWS1909_-_Swords_14.jpeg
+     Orig Size    : 846x1442 | SHA1: b184acadfdaf8857ccd9648fca15c568ca0d6f01
+[64] pentacles_01_ace (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_01.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/a/a9/RWS1909_-_Pentacles_01.jpeg
+     Orig Size    : 819x1423 | SHA1: 0b5ad3db2563633c91137e305e5fc46667eab35c
+[65] pentacles_02_two (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_02.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/c/c2/RWS1909_-_Pentacles_02.jpeg
+     Orig Size    : 833x1423 | SHA1: 4882f1a48e9da24dbc2a5299b8c32b6d91d94c31
+[66] pentacles_03_three (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_03.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/5/5e/RWS1909_-_Pentacles_03.jpeg
+     Orig Size    : 817x1443 | SHA1: 26e96d1971c39671991ed2b05d953f436c6b7429
+[67] pentacles_04_four (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_04.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/8/8c/RWS1909_-_Pentacles_04.jpeg
+     Orig Size    : 843x1449 | SHA1: 28b0bf85a95a88405ce78d3fb505e9f68a77c953
+[68] pentacles_05_five (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_05.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/7/7d/RWS1909_-_Pentacles_05.jpeg
+     Orig Size    : 823x1412 | SHA1: 7085962a7306001c6e2631d70f503ac94593a52f
+[69] pentacles_06_six (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_06.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/1/1a/RWS1909_-_Pentacles_06.jpeg
+     Orig Size    : 840x1415 | SHA1: 81d52cf31f2ff57753cb6b391226fcc290e92058
+[70] pentacles_07_seven (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_07.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/5/51/RWS1909_-_Pentacles_07.jpeg
+     Orig Size    : 818x1444 | SHA1: d8c0dc7c35cd3160d65883c25290465423afc48e
+[71] pentacles_08_eight (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_08.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/e/e6/RWS1909_-_Pentacles_08.jpeg
+     Orig Size    : 839x1452 | SHA1: 9984e6f9251f129bca8617cdaccd2807ab2cbe33
+[72] pentacles_09_nine (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_09.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/5/5e/RWS1909_-_Pentacles_09.jpeg
+     Orig Size    : 817x1420 | SHA1: e65e1704f10015f881de007d6a7a52bf8996743a
+[73] pentacles_10_ten (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_10.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/b/bb/RWS1909_-_Pentacles_10.jpeg
+     Orig Size    : 834x1434 | SHA1: 6d8eb5fe51bb7c63aecff6b4fc1f928ad3923842
+[74] pentacles_11_page (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_11.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/8/83/RWS1909_-_Pentacles_11.jpeg
+     Orig Size    : 816x1438 | SHA1: c2d6c49e9bf4b28a8025dc14521756ffb085f230
+[75] pentacles_12_knight (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_12.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/0/03/RWS1909_-_Pentacles_12.jpeg
+     Orig Size    : 844x1440 | SHA1: 1e061b55a627f1850fa93662d52a554142f836d4
+[76] pentacles_13_queen (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_13.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/e/e1/RWS1909_-_Pentacles_13.jpeg
+     Orig Size    : 825x1431 | SHA1: 15632022e52b8daea2d9376e71685cf83008b834
+[77] pentacles_14_king (pentacles)
+     Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_14.jpeg
+     Image URL    : https://upload.wikimedia.org/wikipedia/commons/e/ed/RWS1909_-_Pentacles_14.jpeg
+     Orig Size    : 839x1419 | SHA1: 981124b4917c0114011de7b53995a5a50de9feb0

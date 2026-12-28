@@ -1,0 +1,51 @@
+/* The list view's film gallery. Colours are the site's paper tokens (pixel-theme.css). */
+
+.albums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.albumButton {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.albumButton:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.count {
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}

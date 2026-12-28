@@ -1,0 +1,416 @@
+/*
+ * LineQoa demo styles. Loaded only by /work/lineqoa/app.
+ *
+ * Scoped under `.lqd-app` and `body:has(.lqd-app)` (for dialogs/sheets portaled
+ * onto <body>) so portfolio pages remain completely unchanged.
+ */
+
+/* `on-light` puts these back for a white part inside a dial. */
+body:has(.lqd-app),
+.lqd-app,
+body:has(.lqd-app) .on-light {
+  --background: #f6f6f4;
+  --foreground: #1a1a1c;
+  --surface: #ffffff;
+  --surface-muted: #eaeae6;
+  --border-subtle: #d9d9d4;
+  --text-muted: #66655f;
+  --text-subtle: #66655f;
+  --text-body: #1a1a1c;
+  --line-strong: #87857d;
+  --line-stronger: #87857d;
+  --divider: #d9d9d4;
+  /* Status colours: red = error, amber = warning. Keep their meaning. */
+  --danger: #a82018;
+  --danger-strong: #a82018;
+  --danger-vivid: #dc2626;
+  --danger-soft: #fee2e2;
+  --danger-line: #fca5a5;
+  --warning: #8a4b00;
+  --warning-soft: #fef3c7;
+  --warning-faint: #fffbeb;
+  --warning-line: #fcd34d;
+  --warning-vivid: #d97706;
+  /* Info (blue) = the shop is checking. */
+  --info: #1f4e99;
+  --info-soft: #dbeafe;
+  --info-line: #93c5fd;
+  --success: #166534;
+  --success-soft: #dcfce7;
+  --success-line: #86efac;
+  --success-vivid: #16a34a;
+  --placeholder: #66655f;
+
+  /* Ink & dial defaults */
+  --accent: #17181c;
+  --accent-hover: #33353d;
+  --accent-soft: #eaeae6;
+  --accent-faint: #f1f1ee;
+  --brand-line: #cfcbc4;
+  --dial: #17181c;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --font-weight-bold: 500;
+  --banner: 0px;
+
+  /* Map shared Tailwind theme variables from line-ordering/demo-theme.css to LineQoa tokens. */
+  --lod-background: var(--background);
+  --lod-foreground: var(--foreground);
+  --lod-accent: var(--accent);
+  --lod-accent-hover: var(--accent-hover);
+  --lod-accent-soft: var(--accent-soft);
+  --lod-accent-faint: var(--accent-faint);
+  --lod-surface-muted: var(--surface-muted);
+  --lod-border-subtle: var(--border-subtle);
+  --lod-text-muted: var(--text-muted);
+  --lod-text-subtle: var(--text-subtle);
+  --lod-text-body: var(--text-body);
+  --lod-line-strong: var(--line-strong);
+  --lod-line-stronger: var(--line-stronger);
+  --lod-divider: var(--divider);
+  --lod-brand-line: var(--brand-line);
+  --lod-danger: var(--danger);
+  --lod-danger-strong: var(--danger-strong);
+  --lod-danger-vivid: var(--danger-vivid);
+  --lod-danger-soft: var(--danger-soft);
+  --lod-danger-line: var(--danger-line);
+  --lod-warning: var(--warning);
+  --lod-warning-soft: var(--warning-soft);
+  --lod-warning-faint: var(--warning-faint);
+  --lod-warning-line: var(--warning-line);
+  --lod-warning-vivid: var(--warning-vivid);
+  --lod-info: var(--info);
+  --lod-info-soft: var(--info-soft);
+  --lod-success-vivid: var(--success-vivid);
+  --lod-placeholder: var(--placeholder);
+  --lod-font-display: var(--font-fahkwang), var(--font-plex-thai), system-ui, sans-serif;
+}
+
+body:has(.lqd-app) {
+  --font-sans: var(--font-plex-thai), system-ui, sans-serif;
+  --font-display: var(--font-fahkwang), var(--font-plex-thai), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hand unlayered portfolio element defaults back to Tailwind layers inside the demo. */
+body:has(.lqd-app) main {
+  min-height: revert-layer;
+  background: revert-layer;
+  color: revert-layer;
+}
+body:has(.lqd-app) :focus-visible {
+  outline: revert-layer;
+  outline-offset: revert-layer;
+}
+body:has(.lqd-app) :is(a, button, input, select, textarea) {
+  color: revert-layer;
+  font: revert-layer;
+}
+body:has(.lqd-app) a {
+  text-decoration: revert-layer;
+}
+body:has(.lqd-app) ::selection {
+  color: revert-layer;
+  background: revert-layer;
+}
+
+/* Dial colour by time of day */
+.lqd-app:has([data-page-dial="night"]),
+body:has(.lqd-app) [data-dial="night"] {
+  --dial: #0f1b33;
+}
+.lqd-app:has([data-page-dial="morning"]),
+body:has(.lqd-app) [data-dial="morning"] {
+  --dial: #12382f;
+}
+.lqd-app:has([data-page-dial="afternoon"]),
+body:has(.lqd-app) [data-dial="afternoon"] {
+  --dial: #5b3218;
+}
+.lqd-app:has([data-page-dial="evening"]),
+body:has(.lqd-app) [data-dial="evening"] {
+  --dial: #4b1427;
+}
+body:has(.lqd-app) [data-dial="over"] {
+  --dial: #9a1b14;
+}
+
+/* Dark surfaces */
+body:has(.lqd-app) .on-brand,
+body:has(.lqd-app) .dial {
+  --foreground: #ffffff;
+  --text-muted: #cfcbc4;
+  --border-subtle: rgb(255 255 255 / 0.24);
+  --warning: #ffcf87;
+  --danger-strong: #ffbdb3;
+  --info: #b9d2ff;
+  --success: #b5e0bc;
+  --lod-foreground: var(--foreground);
+  --lod-text-muted: var(--text-muted);
+  --lod-border-subtle: var(--border-subtle);
+  --lod-warning: var(--warning);
+  --lod-danger-strong: var(--danger-strong);
+  --lod-info: var(--info);
+  color: #ffffff;
+}
+body:has(.lqd-app) .on-brand {
+  background-color: var(--accent);
+}
+body:has(.lqd-app) .hour-track .day-piece {
+  background-color: var(--dial);
+}
+body:has(.lqd-app) .dial {
+  background-color: var(--dial);
+}
+
+/* Customer layout variables */
+.lqd-app .customer {
+  --pane: 100vw;
+  --side: 0px;
+}
+@media (min-width: 1024px) {
+  .lqd-app .customer {
+    --pane: 58vw;
+    --side: 42vw;
+  }
+  .lqd-app .customer:has([data-wide]) {
+    --pane: 100vw;
+    --side: 0px;
+  }
+}
+
+.lqd-app {
+  --top-bar: 0px;
+}
+.lqd-app:has([data-demo-banner]) {
+  --banner: 3rem;
+}
+
+/* Keep the TownReturnBar visible and the fixed desktop dial panel below it when /work/lineqoa/app is opened directly. */
+div:has(> a[href="/"], > a[href="/?view=list#work"]):has(+ .lqd-app) {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+div:has(> a[href="/"], > a[href="/?view=list#work"]) + .lqd-app {
+  --top-bar: 3.875rem;
+}
+div:has(> a[href="/"], > a[href="/?view=list#work"]) + .lqd-app [data-demo-banner] {
+  top: var(--top-bar);
+}
+div:has(> a[href="/"], > a[href="/?view=list#work"]) + .lqd-app [data-staff-shell] > nav {
+  top: calc(var(--top-bar) + var(--banner));
+}
+@media (min-width: 1024px) {
+  div:has(> a[href="/"], > a[href="/?view=list#work"]) + .lqd-app .customer > .dial.fixed,
+  div:has(> a[href="/"], > a[href="/?view=list#work"]) + .lqd-app .dial.split\:fixed:not(header) {
+    top: var(--top-bar);
+  }
+  div:has(> a[href="/"], > a[href="/?view=list#work"]) + .lqd-app header.split\:fixed {
+    top: calc(var(--top-bar) + var(--banner));
+  }
+}
+
+@layer components {
+  .lqd-app .bleed {
+    margin-inline: calc(50% - var(--pane) / 2);
+    padding-inline: calc(var(--pane) / 2 - 50%);
+  }
+}
+
+.lqd-app .dial-turn {
+  transition: background-color 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lqd-app {
+  --dial-w: calc(100vw - 48px);
+  --dial-k: 0.257;
+}
+@media (min-width: 744px) {
+  .lqd-app {
+    --dial-w: calc(100vw - 96px);
+  }
+}
+@media (min-width: 744px) and (max-width: 1023px) {
+  .lqd-app .dial-fill {
+    --dial-k: 0.31;
+  }
+  .lqd-app {
+    --form-h: 28.6rem;
+  }
+  .lqd-app .dial-form {
+    --dial-h: max(4.75rem, (100dvh - var(--banner) - var(--form-h) - 19.6rem) / 2.04);
+  }
+}
+@media (min-width: 1024px) {
+  .lqd-app {
+    --dial-w: calc(42vw - 96px);
+  }
+  .lqd-app [data-wide] {
+    --dial-w: calc(100vw - 96px);
+    --dial-k: 0.31;
+  }
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .lqd-app [data-wide] {
+    --under: 25rem;
+    --dial-k: 0.155;
+    --dial-h: max(6rem, (100dvh - var(--banner) - var(--under)) / 1.52);
+  }
+  .lqd-app [data-wide] .dial-time > :last-child {
+    margin-top: -0.5em;
+  }
+}
+
+.lqd-app .dial-time {
+  font-size: min(var(--dial-h, 230px), var(--dial-w) * var(--dial-k));
+}
+.lqd-app .dial-time-row {
+  font-size: min(52px, var(--dial-w) * 0.132);
+}
+.lqd-app .dial-amount {
+  font-size: min(160px, var(--dial-w) * 0.22);
+}
+.lqd-app .dial-title {
+  font-size: min(97px, var(--dial-w) * 0.134);
+}
+.lqd-app .dial-title-long {
+  font-size: min(77px, var(--dial-w) * 0.1);
+}
+.lqd-app .board-time {
+  font-size: 48px;
+}
+@media (min-width: 1024px) {
+  .lqd-app .board-time {
+    font-size: 60px;
+  }
+}
+
+body:has(.lqd-app) .baht {
+  font-family: var(--font-plex-thai), system-ui, sans-serif;
+  font-size: max(14px, 0.46em);
+  font-weight: 500;
+  vertical-align: 0.68em;
+  margin-right: 0.12em;
+}
+
+/* Form controls inside the demo */
+body:has(.lqd-app) input,
+body:has(.lqd-app) select,
+body:has(.lqd-app) textarea {
+  font-size: 16px !important;
+}
+body:has(.lqd-app) select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231a1a1c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
+body:has(.lqd-app) input[type="checkbox"],
+body:has(.lqd-app) input[type="radio"] {
+  appearance: none;
+  border: 1px solid var(--line-stronger);
+  border-radius: 3px;
+  background: #ffffff center / 20px no-repeat;
+}
+body:has(.lqd-app) input[type="radio"] {
+  border-radius: 50%;
+}
+body:has(.lqd-app) input[type="checkbox"]:checked {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+body:has(.lqd-app) input[type="radio"]:checked {
+  border: 7px solid var(--accent);
+}
+body:has(.lqd-app) input[type="checkbox"][aria-invalid="true"] {
+  border-color: var(--danger);
+}
+body:has(.lqd-app) input[type="checkbox"]:disabled,
+body:has(.lqd-app) input[type="radio"]:disabled {
+  opacity: 0.5;
+}
+body:has(.lqd-app) textarea {
+  resize: none;
+  min-height: 6.5rem;
+}
+
+body:has(.lqd-app) .scroll-chips {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+body:has(.lqd-app) .scroll-chips::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes lqd-sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes lqd-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lqd-settle {
+  from {
+    transform: translateY(0.12em);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+body:has(.lqd-app) .animate-sheet-up {
+  animation: lqd-sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+body:has(.lqd-app) .animate-fade-in {
+  animation: lqd-fade-in 180ms ease-out both;
+}
+body:has(.lqd-app) .animate-settle {
+  animation: lqd-settle 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.lqd-app .fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lqd-app .fold > * {
+  margin-inline: -0.75rem;
+  padding-inline: 0.75rem;
+  min-height: 0;
+  overflow: hidden;
+}
+.lqd-app .fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.lqd-app) *,
+  body:has(.lqd-app) *::before,
+  body:has(.lqd-app) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

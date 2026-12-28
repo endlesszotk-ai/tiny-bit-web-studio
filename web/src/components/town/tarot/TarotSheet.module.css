@@ -1,0 +1,298 @@
+.tokens {
+  --tarot-ground: #120b14;
+  --tarot-cloth: #5c1520;
+  --tarot-red: #a32d33;
+  --tarot-gold: #e9b75a;
+  --tarot-paper: #f4ebd8;
+  --tarot-ink: #292d32;
+  --tarot-crystal: #8fe0dc;
+  --tarot-dim: #c7b8c9;
+  --tarot-surface: #1d1221;
+  --tarot-ghost-bg: #221324;
+  --tarot-ghost-border: #7d6240;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes readerPageFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.backdrop.backdrop {
+  place-items: end center;
+  padding: 0;
+  background: rgba(10, 6, 12, 0.72);
+  backdrop-filter: none;
+}
+
+.panel.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 86vh;
+  max-height: 86dvh;
+  padding: 0;
+  border: 3px solid var(--tarot-gold);
+  border-radius: 2px;
+  background: var(--tarot-ground);
+  color: var(--tarot-paper);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  animation: sheetSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.panel :global(.modal-header) {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--tarot-ghost-border);
+  background: var(--tarot-ground);
+}
+
+.panel :global(.modal-kicker) {
+  margin: 0 0 4px;
+  color: var(--tarot-crystal);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.panel :global(.modal-title) {
+  margin: 0;
+  color: var(--tarot-gold);
+  font-family: var(--font-thai-pixel-ui, var(--font-thai-pixel, var(--font-sans)));
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.panel :global(.modal-close) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--tarot-gold);
+  border-radius: 2px;
+  background: var(--tarot-ghost-bg);
+  color: var(--tarot-paper);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.panel :global(.modal-close:hover) {
+  background: var(--tarot-cloth);
+}
+
+.panel :global(.modal-close:focus-visible) {
+  outline: 2px solid var(--tarot-crystal);
+  outline-offset: 2px;
+}
+
+.panel :global(.modal-body) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.sheetContent {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  color: var(--tarot-paper);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.sheetFooter {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid var(--tarot-ghost-border);
+  background: var(--tarot-ground);
+}
+
+.sheetFooter > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.footerPrimary,
+.footerSecondary {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.footerPrimary {
+  border: 2px solid var(--tarot-gold);
+  background: var(--tarot-red);
+  color: var(--tarot-paper);
+}
+
+.footerPrimary:hover:not([aria-disabled="true"]) {
+  background: #ba363d;
+}
+
+.footerSecondary {
+  border: 2px solid var(--tarot-ghost-border);
+  background: var(--tarot-ghost-bg);
+  color: var(--tarot-paper);
+}
+
+.footerSecondary:hover:not([aria-disabled="true"]) {
+  border-color: var(--tarot-gold);
+}
+
+.footerPrimary:focus-visible,
+.footerSecondary:focus-visible {
+  outline: 2px solid var(--tarot-crystal);
+  outline-offset: 2px;
+}
+
+.footerDisabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Reader page layout */
+.readerPage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  animation: readerPageFade 150ms ease both;
+}
+
+.readerStage {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 2px solid var(--tarot-ghost-border);
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 30% 50%, rgba(143, 224, 220, 0.22) 0%, rgba(143, 224, 220, 0.06) 42%, transparent 72%),
+    var(--tarot-surface);
+}
+
+.readerStageCard {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.readerStageMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+.readerStageName {
+  margin: 0;
+  color: var(--tarot-gold);
+  font-family: var(--font-thai-pixel-ui, var(--font-thai-pixel, var(--font-sans)));
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.readerStageSuit {
+  margin: 0;
+  color: var(--tarot-dim);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.readerStageBadge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.readerStageBadgeUpright {
+  border: 2px solid var(--tarot-crystal);
+  background: transparent;
+  color: var(--tarot-crystal);
+}
+
+.readerStageBadgeReversed {
+  border: 2px solid var(--tarot-gold);
+  background: var(--tarot-cloth);
+  color: var(--tarot-paper);
+}
+
+.readerText {
+  margin: 0;
+  color: var(--tarot-paper);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .backdrop.backdrop {
+    place-items: center;
+    padding: max(16px, env(safe-area-inset-top, 16px)) 16px max(16px, env(safe-area-inset-bottom, 16px));
+  }
+
+  .panel.panel {
+    width: min(520px, 100%);
+    max-height: 84vh;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel.panel {
+    animation: none;
+  }
+
+  .readerPage {
+    animation: none;
+  }
+}

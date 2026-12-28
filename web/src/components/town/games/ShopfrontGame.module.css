@@ -1,0 +1,66 @@
+/* What the shopkeeper says, and one line that tells how it goes. */
+
+.speech {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 78px;
+  padding: 2px 10px;
+  border: 2px solid var(--pixel-paper-cream);
+  border-radius: 4px;
+  text-align: left;
+}
+
+.speech strong {
+  color: var(--amber-bright);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.speech p {
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* The words that speak of the part being chosen. */
+.speech mark {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: var(--amber-bright);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.news {
+  border-color: var(--amber-bright);
+}
+
+.news p {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.line {
+  min-height: 1.7em;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.said {
+  min-height: 1.7em;
+  color: var(--amber-bright);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+/* A short sideways phone has no room for all of it. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .speech {
+    min-height: 60px;
+  }
+
+  .speech p {
+    font-size: 14px;
+  }
+}

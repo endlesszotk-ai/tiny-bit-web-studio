@@ -1,0 +1,156 @@
+/* Panel styles for the lantern festival fishing window. */
+
+.prompt {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.reelRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.tensionWord {
+  display: inline-block;
+  padding: 0 10px;
+  border: 2px solid var(--pixel-soft-sand);
+  border-radius: 4px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.moveWord {
+  color: var(--pixel-soft-sand);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.revealWait {
+  min-height: 92px;
+}
+
+.slack {
+  border-color: #7fa9c9;
+  color: #bfe0f2;
+}
+
+.good {
+  border-color: #8fd06a;
+  color: #a9e287;
+}
+
+.tight {
+  border-color: #ff5a48;
+  color: #ff8f82;
+}
+
+.catchHead {
+  margin: 0;
+  color: var(--amber-bright);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.catchMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.stars {
+  color: var(--amber-bright);
+  letter-spacing: 1px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  margin-top: 4px;
+}
+
+.badge {
+  padding: 0 8px;
+  border: 2px solid var(--amber-bright);
+  border-radius: 4px;
+  color: var(--amber-bright);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.questNote {
+  margin-top: 4px;
+  color: var(--amber-bright);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.lostLine {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.pickDetail {
+  margin-top: 4px;
+  color: var(--amber-bright);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* One panel height from cast to catch: a smaller panel gives the picture a bigger scale, a zoom (Owner, 2026-12-26). */
+@media (min-height: 481px), (orientation: portrait) {
+  div:has(> .steady) {
+    flex: none;
+    height: 168px;
+  }
+
+  div:has(> .steady) + div {
+    flex-flow: row wrap;
+    justify-content: center;
+    height: 122px;
+  }
+
+  div:has(> .steady) + div > button + button {
+    flex: 1 1 0;
+    max-width: 180px;
+    padding: 4px;
+    line-height: 1.3;
+  }
+
+  div:has(> .steady) + div > button:first-child {
+    flex: 0 0 100%;
+    max-width: none;
+  }
+}
+
+@media (max-height: 620px) {
+  .prompt {
+    font-size: 15px;
+  }
+
+  .tensionWord {
+    font-size: 20px;
+  }
+
+  .catchHead {
+    font-size: 18px;
+  }
+}

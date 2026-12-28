@@ -1,0 +1,103 @@
+/* During play the words are few and the picture gets their room. */
+div:has(> .play),
+div:has(> .taught) {
+  min-height: 0;
+}
+
+.play {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100px;
+}
+
+/* The result's two small buttons share a line, so the picture stays large. */
+@media (min-height: 481px), (orientation: portrait) {
+  div:has(> .result) + div {
+    flex-flow: row wrap;
+    justify-content: center;
+  }
+}
+
+/* A desk: card and buttons close together, so the picture keeps its size at the end. */
+@media (min-width: 900px) and (min-height: 700px) and (orientation: landscape) {
+  .result p,
+  .result li {
+    line-height: 1.5;
+  }
+
+  .result h3 {
+    line-height: 1.4;
+  }
+
+  .result > div > div {
+    margin: 2px 0;
+  }
+
+  div:has(> .result) + div {
+    flex-wrap: nowrap;
+    min-height: 0;
+  }
+
+  div:has(> .result) + div > button:first-child {
+    flex: 1;
+    width: auto;
+  }
+}
+
+.keys {
+  color: var(--pixel-soft-sand);
+  font-size: 13px;
+}
+
+@media (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+}
+
+.screen {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 16px;
+}
+
+.screen strong {
+  color: var(--amber-bright);
+}
+
+.screen b {
+  display: inline-block;
+  min-width: 3.2em;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  min-height: 1.7em;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* For screen readers: the hearts are drawn on the picture. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-height: 619px) {
+  .play {
+    min-height: 76px;
+  }
+}
+
+/* The blocks themselves are hit, or Space: a big button for another row than the one looked at only misleads. Space and screen readers still have it. */
+div:has(> .onPicture) + div > button:first-child {
+  opacity: 0;
+  pointer-events: none;
+}

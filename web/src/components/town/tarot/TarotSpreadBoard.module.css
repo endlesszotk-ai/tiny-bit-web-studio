@@ -1,0 +1,425 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  font-family: var(--font-sans);
+  color: var(--tarot-paper);
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-thai-pixel-ui, var(--font-thai-pixel, var(--font-sans)));
+  font-size: 20px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--tarot-gold);
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  margin: 0;
+  padding: 10px 12px;
+  border: 2px solid var(--tarot-gold);
+  border-left-width: 6px;
+  border-radius: 2px;
+  background: rgba(233, 183, 90, 0.12);
+  color: var(--tarot-paper);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.verdictBox {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 8px 12px;
+  border: 2px solid var(--tarot-crystal);
+  border-radius: 2px;
+  background: rgba(143, 224, 220, 0.1);
+}
+
+.verdictBadge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 2px solid var(--tarot-gold);
+  border-radius: 2px;
+  background: var(--tarot-cloth);
+  color: var(--tarot-paper);
+  font-family: var(--font-thai-pixel-ui, var(--font-thai-pixel, var(--font-sans)));
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.verdictText {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--tarot-paper);
+}
+
+.tableSurface {
+  padding: 4px 6px;
+  border: 2px solid var(--tarot-ghost-border);
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(143, 224, 220, 0.14) 0%, rgba(143, 224, 220, 0.04) 45%, transparent 78%),
+    rgba(18, 11, 20, 0.72);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.oneLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.oneCardButton {
+  display: block;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.oneCardButton:focus-visible {
+  outline: 2px solid var(--tarot-crystal);
+  outline-offset: 2px;
+}
+
+.insight {
+  margin: 0;
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: left;
+  color: var(--tarot-paper);
+  overflow-wrap: anywhere;
+}
+
+.threeRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cardPick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--tarot-paper);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cardPick:hover {
+  border-color: var(--tarot-gold);
+  background: var(--tarot-cloth);
+}
+
+.cardPick:focus-visible {
+  outline: 2px solid var(--tarot-crystal);
+  outline-offset: 2px;
+}
+
+.cardPickName {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--tarot-paper);
+  overflow-wrap: anywhere;
+}
+
+.cardPickOrient {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--tarot-dim);
+}
+
+.posChip {
+  font-family: var(--font-thai-pixel-ui, var(--font-thai-pixel, var(--font-sans)));
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--tarot-crystal);
+}
+
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px 4px;
+  align-items: start;
+  justify-items: center;
+  min-width: 0;
+}
+
+.monthColHead {
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--tarot-gold);
+  overflow-wrap: anywhere;
+}
+
+.monthCaption {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--tarot-crystal);
+  text-align: left;
+}
+
+.monthCardBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.monthCardBtn:hover {
+  border-color: var(--tarot-gold);
+}
+
+.monthCardBtn:focus-visible {
+  outline: 2px solid var(--tarot-crystal);
+  outline-offset: 1px;
+}
+
+.celticBoard {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.celticCross {
+  position: relative;
+  width: 188px;
+  height: 256px;
+  flex: none;
+}
+
+.celticStaff {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: none;
+}
+
+.celticStaff .celticSlotBtn:not(:first-child) {
+  margin-top: -18px;
+}
+
+.celticSlotBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.celticSlotBtn:focus-visible {
+  outline: 2px solid var(--tarot-crystal);
+  outline-offset: 2px;
+  z-index: 6;
+}
+
+.slotBadge {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tarot-gold);
+  border-radius: 2px;
+  background: var(--tarot-ground);
+  color: var(--tarot-gold);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cPos3 {
+  position: absolute;
+  top: 0;
+  left: 70px;
+}
+
+.cPos4 {
+  position: absolute;
+  bottom: 0;
+  left: 70px;
+}
+
+.cPos5 {
+  position: absolute;
+  top: 88px;
+  left: 0;
+}
+
+.cPos6 {
+  position: absolute;
+  top: 88px;
+  right: 0;
+}
+
+.cPos1 {
+  position: absolute;
+  top: 88px;
+  left: 70px;
+  z-index: 2;
+}
+
+.cPos2 {
+  position: absolute;
+  top: 100px;
+  left: 70px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cPos2 .slotBadge {
+  top: 16px;
+  left: -16px;
+}
+
+.cPos2 [role="img"] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cPos2:focus-visible {
+  outline: none;
+}
+
+.cPos2:focus-visible [role="img"] {
+  outline: 2px solid var(--tarot-crystal);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tarot-dim);
+}
+
+.startReadBtn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid var(--tarot-gold);
+  border-radius: 2px;
+  background: var(--tarot-red);
+  color: var(--tarot-paper);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.startReadBtn:hover {
+  background: #ba363d;
+}
+
+.startReadBtn:focus-visible {
+  outline: 2px solid var(--tarot-crystal);
+  outline-offset: 2px;
+}
+
+.sectionLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sectionLinkBtn {
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 6px;
+  border: 2px solid var(--tarot-ghost-border);
+  border-radius: 2px;
+  background: var(--tarot-surface);
+  color: var(--tarot-paper);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.sectionLinkBtn:hover {
+  border-color: var(--tarot-gold);
+  background: var(--tarot-cloth);
+}
+
+.sectionLinkBtn:focus-visible {
+  outline: 2px solid var(--tarot-crystal);
+  outline-offset: 2px;
+}
+
+.credit {
+  margin: 0;
+  padding-top: 2px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--tarot-dim);
+}
