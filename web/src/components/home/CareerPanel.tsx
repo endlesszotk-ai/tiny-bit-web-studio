@@ -17,17 +17,27 @@ function Heading({ level, className, children }: { level: Level | 5; className?:
 }
 
 /** `level` is the level of the block headings; each job sits one level below. */
-export function CareerPanel({ level = 4 }: { level?: Level }) {
+export function CareerPanel({
+  level = 4,
+  showTechCv = true,
+  resumeButtonVariant = "primary",
+}: {
+  level?: Level;
+  showTechCv?: boolean;
+  resumeButtonVariant?: "primary" | "secondary";
+}) {
   const jobLevel = (level + 1) as 4 | 5;
   return (
     <div className={styles.career}>
       <p className={styles.intro}>
         <KeepWords text={careerIntro} />
       </p>
-      <ResumeImageViewer />
-      <a className={styles.techCv} href={techCv.src} target="_blank" rel="noopener noreferrer">
-        ดู Tech &amp; AI CV (PDF) <span aria-hidden="true">↗</span>
-      </a>
+      <ResumeImageViewer variant={resumeButtonVariant} />
+      {showTechCv && (
+        <a className={styles.techCv} href={techCv.src} target="_blank" rel="noopener noreferrer">
+          ดู Tech &amp; AI CV (PDF) <span aria-hidden="true">↗</span>
+        </a>
+      )}
 
       <Heading level={level} className={styles.blockTitle}>
         ประวัติการทำงาน

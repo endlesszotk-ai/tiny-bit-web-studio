@@ -8,10 +8,14 @@
  */
 import Link from "next/link";
 import { useState } from "react";
+import { ArchitectureFlow } from "@/components/ArchitectureFlow";
 import { KeepWords } from "@/components/KeepWords";
+import type { ProjectTab } from "@/components/ProjectDetailModal";
+import { productionSystemFlow } from "@/data/architectureFlows";
 import {
   aboutPrinciples,
   aiWorkflowClosing,
+  aiWorkflowClosingList,
   aiWorkflowHeading,
   aiWorkflowIntro,
   aiWorkflowSteps,
@@ -24,8 +28,7 @@ import {
   type ProjectCaseStudy,
   type ProjectFilter,
 } from "@/data/portfolio";
-import { REPO_URL } from "@/data/qaSnapshot";
-import { projectBriefTopic } from "@/lib/briefTopics";
+import { HARNESS_REPO_URL, REPO_URL } from "@/data/qaSnapshot";
 import { resolveFastworkCta } from "@/lib/cta";
 import { RESUME_PLACEHOLDER } from "@/town/townDialog";
 
@@ -50,17 +53,17 @@ export const DEFAULT_BRIEF_TOPIC = "Business Website (อ้างอิงเ�
 export function IntroPanel({ headline }: { headline: "h1" | "p" }) {
   return (
     <div className="home-intro">
-      <p className="hero-role">ศิริโชค พลสุวรรณ (จ๋าย) · Freelance Web &amp; Product Developer</p>
+      <p className="hero-role">ศิริโชค พลสุวรรณ (จ๋าย) · AI-First Full-Stack Builder · Open to Full-Time (Bangkok / Hybrid)</p>
       {headline === "h1" ? (
         <h1 id="hero-title" className="world-hero-title">
-          ออกแบบและพัฒนาเว็บแอปที่คิดจากหน้างานจริง
+          พัฒนาเว็บแอปและระบบ AI ที่ใช้งานได้จริงจากโจทย์หน้างาน
         </h1>
       ) : (
-        <p className="world-hero-title home-intro-title">ออกแบบและพัฒนาเว็บแอปที่คิดจากหน้างานจริง</p>
+        <p className="world-hero-title home-intro-title">พัฒนาเว็บแอปและระบบ AI ที่ใช้งานได้จริงจากโจทย์หน้างาน</p>
       )}
       <p className="world-hero-lead">
-        เดินสำรวจผลงานผ่านเมืองพิกเซล หรือคลิกเปิดดูตัวอย่างโต้ตอบ ราคาเริ่มต้น
-        และเตรียมบรีฟผ่านป๊อบอัพได้ทันทีโดยไม่ต้องเลื่อนอ่านยาว
+        รวมผลงานระบบที่ใช้งานจริง เดโมโต้ตอบ และสรุปวิศวกรรม/QA สำหรับตรวจงานได้ใน 30 วินาที
+        หรือสลับไปเดินสำรวจในเมืองพิกเซลได้ทุกเมื่อ
       </p>
     </div>
   );
@@ -103,16 +106,15 @@ export function WorksPanel({
   level = 4,
   fromList = false,
   onOpenProject,
-  onStartBrief,
 }: {
   level?: HeadingLevel;
   fromList?: boolean;
-  onOpenProject: (project: ProjectCaseStudy) => void;
-  onStartBrief: (topic: string) => void;
+  onOpenProject: (project: ProjectCaseStudy, tab?: ProjectTab) => void;
 }) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
   const visibleProjects =
     activeFilter === "all" ? projects : projects.filter((project) => project.filterGroup === activeFilter);
+  const showProductionFlow = visibleProjects.some((project) => project.id === "line-ordering");
 
   return (
     <div className="home-works">
@@ -163,55 +165,73 @@ export function WorksPanel({
                   <KeepWords text={project.realUse} />
                 </p>
               )}
-              <dl className="compact-work-brief">
-                <dt>ปัญหาหน้างาน</dt>
-                <dd>
-                  <KeepWords text={project.brief.problem} />
-                </dd>
-                <dt>สิ่งที่ระบบแก้ได้</dt>
-                <dd>
-                  <KeepWords text={project.brief.solution} />
-                </dd>
-                <dt>สถาปัตยกรรม &amp; Stack</dt>
-                <dd>
-                  <KeepWords text={project.brief.architecture} />
-                  <span className="case-stack-line">{project.stack.join(" · ")}</span>
-                </dd>
+              <dl className="compact-work-quick">
+                <div className="compact-work-quick-row">
+                  <dt>โจทย์</dt>
+                  <dd>
+                    <KeepWords text={project.quick.problem} />
+                  </dd>
+                </div>
+                <div className="compact-work-quick-row">
+                  <dt>สถาปัตยกรรม</dt>
+                  <dd>
+                    <KeepWords text={project.quick.architecture} />
+                  </dd>
+                </div>
+                <div className="compact-work-quick-row">
+                  <dt>หลักฐาน</dt>
+                  <dd>
+                    <KeepWords text={project.quick.proof} />
+                  </dd>
+                </div>
               </dl>
             </div>
 
             <div className="compact-work-foot">
               <div className="compact-work-actions">
                 {project.demoPath ? (
-                  <>
-                    <Link
-                      href={fromList && project.demoPath !== "/tarot" ? `${project.demoPath}?from=list` : project.demoPath}
-                      prefetch={false}
-                      className="button button-primary compact-demo-link"
-                    >
-                      <>{project.id === "tarot-tent" ? "ลองเล่นเลย ↗" : "เปิดเดโม่เต็มจอ ↗"}</>
-                    </Link>
-                    <button type="button" className="stage-link-btn compact-detail-btn" onClick={() => onOpenProject(project)}>
-                      <KeepWords text="รายละเอียดโปรเจกต์" />
-                    </button>
-                  </>
+                  <Link
+                    href={fromList && project.demoPath !== "/tarot" ? `${project.demoPath}?from=list` : project.demoPath}
+                    prefetch={false}
+                    className="button button-primary compact-demo-link"
+                  >
+                    <>{project.id === "tarot-tent" ? "ลองเล่นเลย ↗" : "เปิดเดโม่เต็มจอ ↗"}</>
+                  </Link>
                 ) : (
-                  <button type="button" className="button button-primary" onClick={() => onOpenProject(project)}>
+                  <button
+                    type="button"
+                    className="button button-primary"
+                    onClick={() => onOpenProject(project, "demo")}
+                  >
                     เปิดตัวอย่างโต้ตอบ ↗
                   </button>
                 )}
                 <button
                   type="button"
-                  className="stage-link-btn"
-                  onClick={() => onStartBrief(projectBriefTopic(project.title))}
+                  className="stage-link-btn compact-detail-btn"
+                  onClick={() => onOpenProject(project, "specs")}
                 >
-                  เตรียมบรีฟ
+                  <KeepWords text="รายละเอียด & สถาปัตยกรรม" />
                 </button>
+                {project.id === "portfolio-site" && (
+                  <a
+                    href={REPO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="button button-secondary compact-github-link"
+                  >
+                    GitHub ↗
+                  </a>
+                )}
               </div>
             </div>
           </article>
         ))}
       </div>
+
+      {showProductionFlow && (
+        <ArchitectureFlow flow={productionSystemFlow} level={level} className="compact-work-flow" />
+      )}
     </div>
   );
 }
@@ -355,7 +375,7 @@ export function TechStackPanel() {
  * The library: how the Owner works with AI (Owner-approved copy, 2026-12-17),
  * each point with a small technical tag line.
  */
-export function AiWorkflowPanel({ level = 3 }: { level?: HeadingLevel }) {
+export function AiWorkflowPanel({ level = 3, inList = false }: { level?: HeadingLevel; inList?: boolean }) {
   return (
     <div className="ai-workflow">
       <Heading level={level} className="home-list-subtitle">
@@ -377,8 +397,16 @@ export function AiWorkflowPanel({ level = 3 }: { level?: HeadingLevel }) {
         ))}
       </ol>
       <p className="modal-text">
-        <KeepWords text={aiWorkflowClosing} />
+        <KeepWords text={inList ? aiWorkflowClosingList : aiWorkflowClosing} />
       </p>
+      <a
+        href={HARNESS_REPO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="button button-secondary"
+      >
+        ดู Agent Harness บน GitHub ↗
+      </a>
     </div>
   );
 }
@@ -400,36 +428,42 @@ const INSTAGRAM_URL = "https://www.instagram.com/srcjay.p/";
 /** The post office: the old footer's contact block, with the brief helper. */
 export function ContactPanel({ onOpenBrief, tone }: { onOpenBrief: () => void; tone: "dark" | "light" }) {
   const fastworkCta = resolveFastworkCta(process.env.NEXT_PUBLIC_FASTWORK_URL);
+  const primaryBtnClass = tone === "dark" ? "button button-light" : "button button-primary";
   const linkClass = tone === "dark" ? "button button-ghost-dark" : "button button-secondary";
+  const quietClass = tone === "dark" ? "button button-ghost-dark home-contact-quiet" : "button button-secondary home-contact-quiet";
   return (
-    <div className="compact-footer-actions home-contact-actions">
-      <button type="button" className={tone === "dark" ? "button button-light" : "button button-primary"} onClick={onOpenBrief}>
-        เปิดเครื่องมือเตรียมบรีฟงาน ↗
-      </button>
-      {fastworkCta.enabled && fastworkCta.href ? (
-        <a className={linkClass} href={fastworkCta.href} target="_blank" rel="noopener noreferrer">
-          ติดต่อผ่าน Fastwork <span aria-hidden="true">↗</span>
+    <div className="home-contact-rows">
+      <div className="compact-footer-actions home-contact-actions">
+        <a className={primaryBtnClass} href={techCv.src} download={techCv.downloadName}>
+          Tech &amp; AI Product CV (PDF) <span aria-hidden="true">↓</span>
         </a>
-      ) : (
-        <span className="button-disabled-note" aria-label="ลิงก์โปรไฟล์ Fastwork รอการยืนยันจากเจ้าของผลงาน">
-          ลิงก์โปรไฟล์ Fastwork: รอยืนยัน URL จริงก่อนเปิดใช้งาน
-        </span>
-      )}
-      <a className={linkClass} href={techCv.src} download={techCv.downloadName}>
-        ดาวน์โหลด Tech CV (PDF) <span aria-hidden="true">↓</span>
-      </a>
-      <a className={linkClass} href={LINE_URL} target="_blank" rel="noopener noreferrer">
-        LINE: otkjay <span aria-hidden="true">↗</span>
-      </a>
-      <a className={linkClass} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-        Instagram: srcjay.p <span aria-hidden="true">↗</span>
-      </a>
-      <a className={linkClass} href={REPO_URL} target="_blank" rel="noopener noreferrer">
-        GitHub <span aria-hidden="true">↗</span>
-      </a>
-      <a className={linkClass} href={`mailto:${contactEmail}`}>
-        {contactEmail}
-      </a>
+        <a className={linkClass} href={REPO_URL} target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <a className={linkClass} href={LINE_URL} target="_blank" rel="noopener noreferrer">
+          LINE: otkjay <span aria-hidden="true">↗</span>
+        </a>
+        <a className={linkClass} href={`mailto:${contactEmail}`}>
+          {contactEmail}
+        </a>
+      </div>
+      <div className="compact-footer-actions home-contact-actions home-contact-row-secondary">
+        {fastworkCta.enabled && fastworkCta.href ? (
+          <a className={quietClass} href={fastworkCta.href} target="_blank" rel="noopener noreferrer">
+            ติดต่อผ่าน Fastwork <span aria-hidden="true">↗</span>
+          </a>
+        ) : (
+          <span className="button-disabled-note" aria-label="ลิงก์โปรไฟล์ Fastwork รอการยืนยันจากเจ้าของผลงาน">
+            ลิงก์โปรไฟล์ Fastwork: รอยืนยัน URL จริงก่อนเปิดใช้งาน
+          </span>
+        )}
+        <button type="button" className={quietClass} onClick={onOpenBrief}>
+          เปิดเครื่องมือเตรียมบรีฟงาน <span aria-hidden="true">↗</span>
+        </button>
+        <a className={quietClass} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+          Instagram: srcjay.p <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   );
 }

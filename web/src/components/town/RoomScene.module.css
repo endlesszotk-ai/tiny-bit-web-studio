@@ -15,6 +15,13 @@ div.scene {
   margin-left: 0;
 }
 
+@media (max-width: 380px) {
+  .hudButton {
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+}
+
 /*
  * A phone held sideways has no room above the touch controls, so the text box
  * stands between the stick and the A/B buttons, as the town's guide does.

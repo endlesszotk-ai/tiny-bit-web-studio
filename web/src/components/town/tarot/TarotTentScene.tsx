@@ -22,7 +22,12 @@ import {
   saveMonthlyReading,
 } from "@/lib/tarot/tarotStorage";
 import type { SavedTarotReading } from "@/lib/tarot/tarotStorage";
-import { TAROT_PORTFOLIO_HREF, TAROT_PORTFOLIO_LABEL } from "@/lib/tarot/tarotLinks";
+import {
+  TAROT_PORTFOLIO_HREF,
+  TAROT_PORTFOLIO_LABEL,
+  TAROT_QA_HREF,
+  TAROT_QA_LABEL,
+} from "@/lib/tarot/tarotLinks";
 import {
   TAROT_CLOSE_LABEL,
   TAROT_LOADING_TEXT,
@@ -31,6 +36,7 @@ import {
   TAROT_TODAY_LOCKED_NOTE,
   TAROT_UI_TITLE,
   buildProvisionalDailyReading,
+  getAiSkippedNotice,
   getPreviousStep,
   requestTarotReading,
   resolveTopicSelection,
@@ -466,6 +472,16 @@ export default function TarotTentScene({
                   </p>
                 )}
 
+                {(() => {
+                  const aiSkippedNotice = getAiSkippedNotice(reading);
+                  if (aiSkippedNotice === null) return null;
+                  return (
+                    <p className={sheetStyles.aiNotice} role="status">
+                      {aiSkippedNotice}
+                    </p>
+                  );
+                })()}
+
                 <TarotSpreadBoard
                   spread={spread}
                   cards={drawnCards}
@@ -486,9 +502,14 @@ export default function TarotTentScene({
                 />
 
                 {showPortfolioLink && (
-                  <Link href={TAROT_PORTFOLIO_HREF} prefetch={false} className={styles.portfolioLink}>
-                    <>{TAROT_PORTFOLIO_LABEL}</>
-                  </Link>
+                  <div className={styles.portfolioLinks}>
+                    <Link href={TAROT_PORTFOLIO_HREF} prefetch={false} className={styles.portfolioLink}>
+                      <>{TAROT_PORTFOLIO_LABEL}</>
+                    </Link>
+                    <Link href={TAROT_QA_HREF} prefetch={false} className={styles.qaLink}>
+                      <>{TAROT_QA_LABEL}</>
+                    </Link>
+                  </div>
                 )}
               </>
             )}

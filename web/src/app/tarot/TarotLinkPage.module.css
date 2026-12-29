@@ -48,3 +48,39 @@
   outline: 2px solid #8fe0dc;
   outline-offset: 2px;
 }
+
+.linkGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #8fe0dc;
+  border-radius: 2px;
+  background: transparent;
+  color: #8fe0dc;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.secondaryLink:hover {
+  background: #221324;
+  color: #e9b75a;
+  border-color: #e9b75a;
+}
+
+.secondaryLink:focus-visible {
+  outline: 2px solid #8fe0dc;
+  outline-offset: 2px;
+}

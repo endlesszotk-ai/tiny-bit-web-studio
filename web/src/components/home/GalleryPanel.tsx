@@ -35,6 +35,7 @@ export function GalleryPanel({ level = 4 }: { level?: 3 | 4 }) {
                     height={cover.height}
                     unoptimized
                     loading="lazy"
+                    decoding="async"
                   />
                   <span className={styles.name}>{album.titleTh}</span>
                   <span className={styles.count}>{album.photos.length} ภาพ</span>

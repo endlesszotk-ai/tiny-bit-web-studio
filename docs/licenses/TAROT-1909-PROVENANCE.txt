@@ -339,3 +339,15 @@ INDIVIDUAL CARD SOURCE URLS (78 / 78 VERIFIED UNIQUE SCANS)
      Commons Page : https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_14.jpeg
      Image URL    : https://upload.wikimedia.org/wikipedia/commons/e/ed/RWS1909_-_Pentacles_14.jpeg
      Orig Size    : 839x1419 | SHA1: 981124b4917c0114011de7b53995a5a50de9feb0
+
+FULL-RESOLUTION CARD FACES (2026-12-28)
+---------------------------------------
+web/public/lab/town/art/tarot/cards/<card id>.webp (78 files, about 21 MB): the 1909
+'Roses & Lilies' scans from the Wikimedia Commons category above (files "RWS1909 - *"),
+same pixel dimensions, re-encoded as WebP quality 85. These are now the face-up cards,
+including the five that had custom pixel art. The atlas is still used for the card back
+and decorative card art.
+
+Reverted 2026-12-28 (W-58, Owner): the face-up cards and share image use the pixel atlas
+again, including the five custom pixel cards. The WebP files above are no longer loaded;
+they stay in the repository until the Owner approves removing them.

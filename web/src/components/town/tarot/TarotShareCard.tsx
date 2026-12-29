@@ -24,6 +24,8 @@ import {
 import type { ShareBox, ShareCardRect } from "@/lib/tarot/tarotShareLayout";
 import {
   TAROT_ATLAS_URL,
+  TAROT_CARD_H,
+  TAROT_CARD_W,
   TAROT_ORIENTATION_LABELS,
   TAROT_UI_TITLE,
 } from "@/lib/tarot/tarotUi";
@@ -81,18 +83,20 @@ function drawCardFrame(
   ctx.lineWidth = rect.featured ? 6 : 4;
   ctx.strokeRect(rect.frame.x, rect.frame.y, rect.frame.w, rect.frame.h);
 
-  // Pixel art sprite (sharp, integer scale)
+  // Pixel art card face from atlas (nearest-neighbour)
+  const { src } = rect;
   ctx.save();
+  const prevSmoothing = ctx.imageSmoothingEnabled;
   ctx.imageSmoothingEnabled = false;
   if (reversed) {
     ctx.translate(rect.x + rect.w / 2, rect.y + rect.h / 2);
     ctx.rotate(Math.PI);
     ctx.drawImage(
       atlas,
-      rect.src.x,
-      rect.src.y,
-      rect.src.w,
-      rect.src.h,
+      src.x,
+      src.y,
+      TAROT_CARD_W,
+      TAROT_CARD_H,
       -rect.w / 2,
       -rect.h / 2,
       rect.w,
@@ -101,16 +105,17 @@ function drawCardFrame(
   } else {
     ctx.drawImage(
       atlas,
-      rect.src.x,
-      rect.src.y,
-      rect.src.w,
-      rect.src.h,
+      src.x,
+      src.y,
+      TAROT_CARD_W,
+      TAROT_CARD_H,
       rect.x,
       rect.y,
       rect.w,
       rect.h
     );
   }
+  ctx.imageSmoothingEnabled = prevSmoothing;
   ctx.restore();
 
   const centerX = rect.x + rect.w / 2;
@@ -187,7 +192,11 @@ export function TarotShareCard({
       const pixelFont = firstFontFamily(css.getPropertyValue("--font-thai-pixel").trim(), "sans-serif");
       const bodyFont = firstFontFamily(css.getPropertyValue("--font-plex-thai").trim(), "sans-serif");
 
-      const atlasPromise = loadImage(TAROT_ATLAS_URL);
+      const layout = computeShareLayout(
+        cards.map((c) => ({ position: c.position, cardId: c.cardId })),
+        essenceCard.cardId
+      );
+
       const fontsReadyPromise = document.fonts.ready;
       const results = await Promise.allSettled([
         document.fonts.load(`400 44px ${pixelFont}`, "ซุ้มพ่อหมอ"),
@@ -196,23 +205,18 @@ export function TarotShareCard({
         document.fonts.load(`600 24px ${bodyFont}`, "ตั้งตรงกลับหัว"),
         document.fonts.load(`400 28px ${bodyFont}`, "คำแนะนำ กข"),
         fontsReadyPromise,
-        atlasPromise,
+        loadImage(TAROT_ATLAS_URL),
       ]);
 
       if (!active) return;
 
       const atlasResult = results[results.length - 1];
-      if (atlasResult.status !== "fulfilled") {
+      if (atlasResult === undefined || atlasResult.status !== "fulfilled") {
         setErrorText(SHARE_ERROR_LABEL);
         setDrawing(false);
         return;
       }
       const atlas = atlasResult.value as HTMLImageElement;
-
-      const layout = computeShareLayout(
-        cards.map((c) => ({ position: c.position, cardId: c.cardId })),
-        essenceCard.cardId
-      );
 
       // Background & decorative dark-candle border
       ctx.fillStyle = COLOR_BG;

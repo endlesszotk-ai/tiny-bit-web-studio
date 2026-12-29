@@ -14,10 +14,11 @@ import { careerResumeImage } from "@/data/portfolio";
 import { PixelIcon } from "@/components/PixelIcon";
 import styles from "./ResumeImageViewer.module.css";
 
-export function ResumeImageViewer() {
+export function ResumeImageViewer({ variant = "primary" }: { variant?: "primary" | "secondary" }) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
+  const openButtonClass = variant === "secondary" ? `${styles.button} ${styles.buttonSecondary}` : styles.button;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -42,10 +43,13 @@ export function ResumeImageViewer() {
 
   return (
     <div className={styles.actions}>
-      <button ref={openBtnRef} type="button" className={styles.button} onClick={() => setOpen(true)}>
+      <button ref={openBtnRef} type="button" className={openButtonClass} onClick={() => setOpen(true)}>
         {careerResumeImage.openLabel}
       </button>
-      <a className={styles.button} href={careerResumeImage.src} download={careerResumeImage.downloadName}>
+      <a
+        className={`${styles.button} ${styles.buttonSecondary}`}
+        href={careerResumeImage.src} download={careerResumeImage.downloadName}
+      >
         {careerResumeImage.downloadLabel} <span aria-hidden="true">↓</span>
       </a>
 

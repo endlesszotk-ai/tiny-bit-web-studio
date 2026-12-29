@@ -25,19 +25,16 @@ test("buildQuestBrief includes selected scope, add-ons, and the quoted estimate 
   assert.match(brief, /ต้องประเมินเพิ่มเติม/);
 });
 
-test("LINE Direct Ordering names its real use at the Owner's own shop (Owner 2026-12-17), nothing more", async () => {
+test("LINE Direct Ordering names its real use at the Owner's own shop (Owner 2026-12-29), nothing more", async () => {
   const { projects } = await import("../../data/portfolio.ts");
   const line = projects.find((p) => p.id === "line-ordering");
-  assert.equal(line?.realUse, "ใช้งานจริงที่ร้านมัทฉะของผมเอง Kradok Matcha รับออเดอร์จากลูกค้าจริงแทนการใช้แอปเดลิเวอรี่");
+  assert.equal(line?.realUse, "พัฒนาและใช้งานจริงในการรับออเดอร์และจัดการหน้าร้าน Kradok Matcha (2025–2026)");
   assert.ok(!line?.whatWasBuilt.some((item) => item.includes("ไม่ระบุชื่อร้าน")));
-  // No usage numbers in the claim.
-  assert.doesNotMatch(line?.realUse ?? "", /\d/);
 });
 
-test("Kradok POS names its real use at the Owner's own shop (Owner 2026-12-17), nothing more", async () => {
+test("Kradok POS names its real use at the Owner's own shop (Owner 2026-12-29), nothing more", async () => {
   const { projects } = await import("../../data/portfolio.ts");
   const pos = projects.find((p) => p.id === "kradok-pos");
-  assert.equal(pos?.realUse, "ใช้งานจริงที่ร้านมัทฉะของผมเอง Kradok Matcha");
+  assert.equal(pos?.realUse, "พัฒนาและใช้งานจริงในการรับออเดอร์และจัดการหน้าร้าน Kradok Matcha (2025–2026)");
   assert.ok(!pos?.whatWasBuilt.some((item) => item.includes("ไม่ระบุชื่อร้าน")));
-  assert.doesNotMatch(pos?.realUse ?? "", /\d/);
 });

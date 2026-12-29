@@ -43,13 +43,13 @@ const thaiPixelFont = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "ศิริโชค (จ๋าย) | Tiny Bit Web Studio — Freelance Web Developer",
+  title: "ศิริโชค พลสุวรรณ (จ๋าย) | AI-First Full-Stack Builder & Product Engineer",
   description:
-    "A small world. A developer's story. พอร์ตโฟลิโอผลงานและบริการพัฒนาเว็บไซต์ เว็บแอป และระบบหน้าร้าน โดย ศิริโชค พลสุวรรณ (จ๋าย)",
+    "ศิริโชค พลสุวรรณ (จ๋าย) AI-First Full-Stack Builder & Product Engineer เปิดรับงานประจำ (Bangkok / Hybrid) รวมผลงาน เดโมโต้ตอบ และสรุปวิศวกรรม/QA",
   openGraph: {
-    title: "ศิริโชค (จ๋าย) | Tiny Bit Web Studio — Freelance Web Developer",
+    title: "ศิริโชค พลสุวรรณ (จ๋าย) | AI-First Full-Stack Builder & Product Engineer",
     description:
-      "สำรวจผลงานพัฒนาเว็บไซต์ ระบบสั่งเครื่องดื่มผ่าน LINE OA และแนวทางทำงานผ่าน Interactive 8-bit World",
+      "ศิริโชค พลสุวรรณ (จ๋าย) AI-First Full-Stack Builder & Product Engineer เปิดรับงานประจำ (Bangkok / Hybrid) รวมผลงาน เดโมโต้ตอบ และสรุปวิศวกรรม/QA",
     locale: "th_TH",
     type: "website",
   },

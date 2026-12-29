@@ -32,6 +32,8 @@ export interface ProjectCaseStudy {
   stack: string[];
   /** The card's "problem / what it solves / architecture" block, in the list view and the guild (Owner plan, 2026-12-27). The stack line under it is `stack`. */
   brief: { problem: string; solution: string; architecture: string };
+  /** Short 3-line summary shown on project cards and at the top of the detail modal. */
+  quick: { problem: string; architecture: string; proof: string };
   /** Time tracking is explicitly marked when no verified duration was recorded. */
   buildDuration: string;
   /** Workflow blueprint, not a verbatim transcript of historical prompts. */
@@ -106,7 +108,7 @@ export const projects: ProjectCaseStudy[] = [
     ],
     // Owner, 2026-12-17: "ระบบเคยใช้จริงโดยร้านของผมเอง ผมเป็นเจ้าของร้านมัทฉะชื่อ kradok matcha
     // นำไปใช้รับออเดอร์จากลูกค้าจริงแทนการใช้แอปเดลิเวอรี่". No numbers or quotes beyond this.
-    realUse: "ใช้งานจริงที่ร้านมัทฉะของผมเอง Kradok Matcha รับออเดอร์จากลูกค้าจริงแทนการใช้แอปเดลิเวอรี่",
+    realUse: "พัฒนาและใช้งานจริงในการรับออเดอร์และจัดการหน้าร้าน Kradok Matcha (2025–2026)",
     demoNotice:
       "เดโม่นี้คือหน้าจอฝั่งลูกค้าที่ยกโค้ดมาจากระบบจริง (เมนู ตะกร้า ที่อยู่และค่าส่ง ชำระเงิน PromptPay สถานะออเดอร์ ออเดอร์ของฉัน สมาชิกสะสมแต้ม ไทย/อังกฤษ) ทำงานกับร้านและข้อมูลตัวอย่าง ไม่เชื่อมระบบจริง ไม่มีการสั่งหรือจ่ายเงินจริง และไม่มีข้อมูลลูกค้า",
     demoPath: "/work/line-ordering",
@@ -115,6 +117,11 @@ export const projects: ProjectCaseStudy[] = [
       problem: "ร้านเครื่องดื่มที่พึ่งแอปเดลิเวอรีต้องเสียค่า GP สูง และการสั่งผ่านแชต LINE ตรง ๆ มักตกหล่นเรื่องความหวานหรือท็อปปิ้ง",
       solution: "เว็บสั่งเครื่องดื่มแบบ Mobile-First ที่เปิดผ่าน LINE ได้ทันที ครบหมวดหมู่เมนู ปรับแต่งออปชัน สลับภาษาไทย/อังกฤษ และติดตามสถานะออเดอร์กับสมาชิก",
       architecture: "Mobile-First UI และ state จัดการตะกร้า ออเดอร์ และสมาชิก",
+    },
+    quick: {
+      problem: "ลดค่า GP และขั้นตอนรับออเดอร์ทางแชต",
+      architecture: "Next.js + LINE LIFF + Supabase PostgreSQL + Lalamove API",
+      proof: "ใช้งานจริงในกิจการ Kradok Matcha · ชุดเทสต์เดโมรวม 3 ระบบ 188 เคส",
     },
     buildDuration: "Not tracked — ไม่มีบันทึกระยะเวลาที่ตรวจสอบได้",
     claudeWorkflow: [
@@ -159,7 +166,7 @@ export const projects: ProjectCaseStudy[] = [
     ],
     // Owner, 2026-12-17 18:28: "ใช่ทั้งหมด" to "Kradok POS is used for real at Kradok Matcha too?".
     // No numbers or claims beyond real use at the shop.
-    realUse: "ใช้งานจริงที่ร้านมัทฉะของผมเอง Kradok Matcha",
+    realUse: "พัฒนาและใช้งานจริงในการรับออเดอร์และจัดการหน้าร้าน Kradok Matcha (2025–2026)",
     demoNotice:
       "เดโม่นี้คือหน้าจอหน้าร้านที่ยกโค้ดมาจากระบบจริง (หน้าขาย ชำระเงิน ใบเสร็จ คิวออเดอร์ บิลที่เปิดอยู่ ประวัติใบเสร็จ รอบการขายและเงินเข้า-ออก) ทำงานกับร้านและข้อมูลตัวอย่าง ไม่เชื่อมระบบจริง ไม่มีการขายหรือรับเงินจริง และไม่มีข้อมูลลูกค้า ส่วนเดลิเวอรีและหลังร้านไม่อยู่ในเดโม่",
     demoPath: "/work/kradok-pos",
@@ -168,6 +175,11 @@ export const projects: ProjectCaseStudy[] = [
       problem: "ระบบ POS ทั่วไปปรับแต่งเครื่องดื่มต่อแก้ว (ความหวาน ชนิดนม ท็อปปิ้ง หมายเหตุ) ช้าและไม่ตรงกับการทำงานหน้าบาร์",
       solution: "ระบบขายหน้าร้านที่ออกแบบจากประสบการณ์ยืนบาร์จริง เลือกเมนูและปรับแต่งออปชันครบในหน้าต่างเดียว ลดความผิดพลาดช่วงเร่งด่วน",
       architecture: "Auth Flow และหน้าต่างปรับแต่งออเดอร์แบบโต้ตอบ",
+    },
+    quick: {
+      problem: "รวมออเดอร์หน้าร้านกับ LINE ไว้จอเดียว",
+      architecture: "Next.js + TypeScript + Supabase Realtime",
+      proof: "ใช้งานจริงในกิจการ Kradok Matcha · Responsive UI",
     },
     buildDuration: "Not tracked — ไม่มีบันทึกระยะเวลาที่ตรวจสอบได้",
     claudeWorkflow: [
@@ -219,6 +231,11 @@ export const projects: ProjectCaseStudy[] = [
       solution: "ลูกค้าจองและส่งสลิปผ่าน LINE พนักงานตรวจสลิปและดูตารางจองในที่เดียว",
       architecture: "เซิร์ฟเวอร์ตรวจกติกา และฐานข้อมูลกันการจองห้องซ้อนในวันเดียวกัน",
     },
+    quick: {
+      problem: "ลดการจองห้องประชุมซ้อน และรวมการตรวจสลิปไว้ที่เดียว",
+      architecture: "Next.js + LINE LIFF + Supabase PostgreSQL",
+      proof: "เปิดเดโมพร้อมหลังร้านให้ทดลองจริง",
+    },
     buildDuration: "Not tracked — ไม่มีบันทึกระยะเวลาที่ตรวจสอบได้",
     claudeWorkflow: [
       { phase: "01 · Booking rules", prompt: "เขียนกติกาห้อง ราคา เวลา และการชำระเงินให้ชัดก่อนเริ่มเขียนโค้ด", architecture: "เซิร์ฟเวอร์เป็นผู้ตัดสินกติกาทุกข้อ หน้าเว็บไม่ใช่ผู้ตัดสิน", deliverable: "Booking rules document" },
@@ -269,6 +286,11 @@ export const projects: ProjectCaseStudy[] = [
       problem: "อยากให้คนใช้ AI ได้โดยไม่ต้องพิมพ์คำสั่งยาว ๆ และไม่ต้องรู้ว่าเบื้องหลังทำงานอย่างไร",
       solution: "เปลี่ยนการคุยกับ AI ให้เป็นพิธีดูไพ่ ผู้ใช้แค่เลือกหัวข้อ พิมพ์คำถาม แล้วหยิบไพ่",
       architecture: "หน้าเว็บส่งคำถามและไพ่ไปที่เซิร์ฟเวอร์ แล้วเซิร์ฟเวอร์จึงเรียก AI กุญแจของ AI จึงไม่หลุดมาถึงผู้ใช้",
+    },
+    quick: {
+      problem: "สร้าง AI Web App ที่ปลอดภัย และยังใช้ได้เมื่อ API ช้า",
+      architecture: "Server-side Gemini API Proxy · Rate Limit 20/24h/IP · Timeout 30 วิ + คำทำนายสำรอง · Prompt-Injection Guard",
+      proof: "117 automated tests สำหรับไพ่ทาโรต์และ /api/tarot · ตอบราว 3 วิ",
     },
     buildDuration: "Not tracked — ไม่มีบันทึกระยะเวลาที่ตรวจสอบได้",
     claudeWorkflow: [
@@ -345,12 +367,17 @@ export const projects: ProjectCaseStudy[] = [
       "บอร์ดเควสต์สร้างข้อความบรีฟให้คัดลอกไปส่งเอง ไม่มีฟอร์มเก็บข้อมูล",
     ],
     demoNotice:
-      "การ์ดนี้สรุปผังระบบของเว็บที่คุณกำลังใช้อยู่ ลองเข้าประตูอาคารหรือเปิดเดโม่ในกิลด์เพื่อดูแต่ละส่วนทำงานจริง",
+      "การ์ดนี้สรุปผังระบบของเว็บที่คุณกำลังใช้อยู่ ลองเข้าประตูอาคารหรือเปิดเดโม่ในเว็บนี้เพื่อดูแต่ละส่วนทำงานจริง",
 
     brief: {
       problem: "พอร์ตโฟลิโอทั่วไปมักเรียงการ์ดแบบเดียวกัน ลูกค้าและ Recruiter จึงจำแบรนด์ไม่ได้ในช่วงแรกที่เปิดดู",
       solution: "สองโหมดคู่กัน: เมืองพิกเซล 8-bit ที่เล่นได้จริง และโหมดอ่านแบบรายการสำหรับลูกค้าและ HR ที่ต้องการดูผลงานและติดต่อทันที",
       architecture: "Canvas 2D engine ที่เขียนเอง เก็บความคืบหน้าใน localStorage พัฒนาด้วย Claude Code แบบ Multi-Model Harness และมีชุดทดสอบอัตโนมัติ",
+    },
+    quick: {
+      problem: "รวมเมือง 8-bit และหน้าแบบรายการด้วยข้อมูลชุดเดียว",
+      architecture: "Next.js 15 + React 19 + TypeScript + Canvas 2D + Claude Code Multi-Model Harness",
+      proof: "1,086/1,086 tests · Lighthouse 100 A11y/BP/SEO · 439 commits / 143 PRs (ณ 29 ธ.ค. 2026)",
     },
     buildDuration: "Not tracked — ไม่มีบันทึกระยะเวลาที่ตรวจสอบได้",
     claudeWorkflow: [
@@ -572,6 +599,8 @@ export const aiWorkflowSteps: AiWorkflowStep[] = [
 
 export const aiWorkflowClosing = "เดโม่ POS และไลน์ออเดอร์ในกิลด์สร้างด้วยวิธีนี้ทั้งหมด";
 
+export const aiWorkflowClosingList = "เดโม่ POS และไลน์ออเดอร์ในเว็บนี้สร้างด้วยวิธีนี้ทั้งหมด";
+
 export const verifiedTechStack = [
   "Next.js",
   "React",
@@ -623,7 +652,7 @@ export const careerHistory: readonly CareerEntry[] = [
   {
     company: "Kradok Matcha",
     role: "Owner & Operator",
-    period: "2025 – ปัจจุบัน",
+    period: "2025 – ต.ค. 2026",
     points: [
       "พัฒนาสินค้าและสูตรเครื่องดื่ม ปรับรสชาติ และออกเมนูใหม่ต่อเนื่อง",
       "ออกแบบบรรจุภัณฑ์และขั้นตอนแพ็กของสำหรับส่งเดลิเวอรี",
@@ -726,7 +755,7 @@ export const techCv = {
 } as const;
 
 /** Official contact email (Owner, 2026-12-27, same address as the coffee resume). */
-export const contactEmail = "srcpsw1997@gmail.com";
+export const contactEmail = "endlesszotk@gmail.com";
 
 export const aboutPrinciples = [
   {
@@ -766,19 +795,19 @@ export const jaiWelcome = {
   picker: [
     "สวัสดีครับ ผมจ๋าย! ที่นี่คือ Tiny Bit Web Studio พอร์ตโฟลิโองานเว็บของผม ทำเป็นเมืองพิกเซลเล็กๆ ให้เดินเที่ยวชม",
     "แต่ละอาคารคือหนึ่งส่วนของพอร์ต โรงเตี๊ยมคือแนะนำตัว กิลด์ช่างฝีมือคือผลงาน ร้านค้าคือบริการและราคา ที่ทำการไปรษณีย์คือช่องทางติดต่อ",
-    "ถ้าอยากอ่านแบบหน้าเว็บธรรมดา เข้าเมืองแล้วกดปุ่ม “อ่านแบบรายการ” มุมขวาบนของจอได้ทุกเมื่อ เนื้อหาเหมือนกันครับ",
+    "ถ้าอยากอ่านแบบหน้าเว็บธรรมดา เข้าเมืองแล้วกดปุ่ม “ดูพอร์ตแบบอ่านไว (HR)” มุมขวาบนของจอได้ทุกเมื่อ เนื้อหาเหมือนกันครับ",
     "ก่อนเข้าเมือง เลือกฮีโร่ก่อน มีนักรบ นักเวท และนักธนู กดเลือกตัวที่ชอบแล้วกด “เริ่มเดินเล่น” เปลี่ยนตัวทีหลังได้ในเมนู",
     "วิธีเดิน: คอมใช้ลูกศรหรือ WASD (กดสองปุ่มเดินเฉียง) มือถือลากจอยซ้ายได้รอบทิศ ยืนหน้าประตูแล้วกด A (Enter หรือ Z) เพื่อเปิดอาคาร หรือมาคุยกับผมก็ได้",
     "ปุ่ม B (X) ปิดกล่องข้อความหรือโจมตี เดินไปตีไปได้เลย ปุ่ม “เมนู” มีผังเมือง (พาไปหรือเปิดทันที) เพลง เสียง เปลี่ยนตัวละคร และเริ่มใหม่",
     "ถ้าเปิดเดโม่ผลงานแบบเต็มจอ กด “กลับเมือง” ก็กลับมาที่จุดเดิมได้เลย พร้อมแล้วเลือกฮีโร่ได้เลยครับ!",
   ],
-  town: "มาถึงเมืองแล้ว! อยากเริ่มจากดูผลงานเลยไหมครับ หรือจะอ่านแบบรายการก็ได้",
+  town: "มาถึงเมืองแล้ว! อยากเริ่มจากดูผลงานเลยไหมครับ หรือจะดูพอร์ตแบบอ่านไว (HR) ก็ได้",
   /** Buttons. */
   next: "ถัดไป",
   skip: "ข้าม",
   done: "เข้าใจแล้ว",
   works: "ดูผลงาน",
-  list: "อ่านแบบรายการ",
+  list: "ดูพอร์ตแบบอ่านไว (HR)",
   close: "ปิด",
 } as const;
 
@@ -795,7 +824,7 @@ export const jaiRandomLines: readonly string[] = [
   "มัทฉะก็ชอบ กาแฟก็ชอบ เลือกไม่ได้เลยทำทั้งคู่",
   "เข้าไปดูผลงานที่กิลด์ได้นะ อยู่ตรงนั้นเลย",
   "อยากคุยงานไหม ไปที่ไปรษณีย์ได้เลย",
-  "อยากดูแบบเร็วๆ กดอ่านแบบรายการได้นะ ไม่ต้องเดินให้เมื่อย",
+  "อยากดูแบบเร็วๆ กดดูพอร์ตแบบอ่านไว (HR) ได้นะ ไม่ต้องเดินให้เมื่อย",
   "ไอน้ำจากแก้วนี่ไม่ใช่ควันนะ ร้อนจริง",
   "เดินเล่นให้ทั่วก่อนก็ได้ ไม่รีบ",
 ];

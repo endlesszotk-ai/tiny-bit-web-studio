@@ -3,7 +3,7 @@ import { isValidDraw } from "./tarotEngine.ts";
 import type { TarotApiResponse, TarotCardReading, TarotFallbackReason } from "./tarotEngine.ts";
 
 export const TAROT_STORAGE_KEY = "tinybit_tarot_v1";
-export const TAROT_DAILY_AI_LIMIT = 5;
+export const TAROT_DAILY_AI_LIMIT = 20;
 const MAX_STORED_MONTHS = 12;
 
 const DATE_KEY_PATTERN = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;

@@ -77,7 +77,7 @@ test("Jai welcome: every line lives in one constant and names only things the to
   // Hero names are the real ones; one still locked on a first visit is told on its card, not here.
   for (const h of HERO_CHOICES.filter((c) => !c.lockedUntilLit)) assert.ok(all.includes(h.nameTh), h.nameTh);
   // Buttons the lines name exist in the code.
-  for (const label of ["เริ่มเดินเล่น", "เมนู", "ผังเมือง", "เปิดทันที", "เริ่มใหม่", "อ่านแบบรายการ"]) {
+  for (const label of ["เริ่มเดินเล่น", "เมนู", "ผังเมือง", "เปิดทันที", "เริ่มใหม่", "ดูพอร์ตแบบอ่านไว (HR)"]) {
     assert.ok(all.includes(label), `copy names ${label}`);
     assert.ok(scene.includes(label), `${label} exists in the town`);
   }

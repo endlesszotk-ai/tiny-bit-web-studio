@@ -6,13 +6,15 @@ import type { ProjectCaseStudy } from "@/data/portfolio";
 import { ModalShell } from "./ModalShell";
 import { ProjectDemoStage } from "./ProjectDemos";
 
+export type ProjectTab = "demo" | "xray" | "specs";
+
 interface ProjectDetailModalProps {
   project: ProjectCaseStudy | null;
+  initialTab?: ProjectTab;
+  openKey?: number;
   onClose: () => void;
   onInquireProject: (project: ProjectCaseStudy) => void;
 }
-
-type ProjectTab = "demo" | "xray" | "specs";
 
 const tabs: { id: ProjectTab; label: string }[] = [
   { id: "demo", label: "[LIVE DEMO]" },
@@ -28,13 +30,20 @@ function MetricBadge({ label, value, measured }: { label: string; value: string;
   );
 }
 
-export function ProjectDetailModal({ project, onClose, onInquireProject }: ProjectDetailModalProps) {
-  const [tabState, setTabState] = useState<{ projectId: ProjectCaseStudy["id"] | null; tab: ProjectTab }>({
-    projectId: null,
-    tab: "demo",
+export function ProjectDetailModal({
+  project,
+  initialTab = "demo",
+  openKey = 0,
+  onClose,
+  onInquireProject,
+}: ProjectDetailModalProps) {
+  const stateKey = `${openKey}:${project?.id ?? ""}`;
+  const [tabState, setTabState] = useState<{ key: string; tab: ProjectTab }>({
+    key: "",
+    tab: initialTab,
   });
-  const activeTab = tabState.projectId === project?.id ? tabState.tab : "demo";
-  const setActiveTab = (tab: ProjectTab) => setTabState({ projectId: project?.id ?? null, tab });
+  const activeTab = tabState.key === stateKey ? tabState.tab : initialTab;
+  const setActiveTab = (tab: ProjectTab) => setTabState({ key: stateKey, tab });
   const measuredLighthouse =
     project?.qaMetrics.lighthouse.filter((metric) => metric.status === "measured" && metric.score !== null) ?? [];
   const coverage = project?.qaMetrics.testCoverage ?? { value: null, status: "not-measured" as const, note: "" };
@@ -146,6 +155,16 @@ export function ProjectDetailModal({ project, onClose, onInquireProject }: Proje
 
           {activeTab === "specs" && (
             <section id="project-panel-specs" role="tabpanel" aria-labelledby="project-tab-specs" className="project-specs-panel">
+              <div className="modal-status-box">
+                <dl className="compact-work-brief project-brief-dl">
+                  <dt>ปัญหาหน้างาน</dt>
+                  <dd><KeepWords text={project.brief.problem} /></dd>
+                  <dt>สิ่งที่ระบบแก้ได้</dt>
+                  <dd><KeepWords text={project.brief.solution} /></dd>
+                  <dt>สถาปัตยกรรม &amp; Stack</dt>
+                  <dd><KeepWords text={project.brief.architecture} /></dd>
+                </dl>
+              </div>
               <div className="project-specs-grid">
                 <article className="modal-status-box">
                   <h4 className="modal-section-label">TECH STACK</h4>
