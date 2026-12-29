@@ -879,6 +879,15 @@
   }
 }
 
+.portfolioLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  max-width: 100%;
+}
+
 .portfolioLink {
   display: inline-flex;
   align-items: center;
@@ -898,6 +907,28 @@
 }
 
 .portfolioLink:focus-visible {
+  outline: 2px solid var(--tarot-crystal);
+  outline-offset: 2px;
+}
+
+.qaLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--tarot-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.qaLink:hover {
+  color: var(--tarot-gold);
+}
+
+.qaLink:focus-visible {
   outline: 2px solid var(--tarot-crystal);
   outline-offset: 2px;
 }

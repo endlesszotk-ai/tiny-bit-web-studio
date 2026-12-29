@@ -4,10 +4,12 @@ import test from "node:test";
 import { AA_TEXT, contrastRatio } from "../contrast.ts";
 import {
   aiWorkflowClosing,
+  aiWorkflowClosingList,
   aiWorkflowHeading,
   aiWorkflowIntro,
   aiWorkflowSteps,
 } from "../../data/portfolio.ts";
+import { HARNESS_REPO_URL } from "../../data/qaSnapshot.ts";
 
 /*
  * The library's "วิธีทำงานกับ AI ของผม" replaces the old three-stage process
@@ -24,6 +26,8 @@ test("ai workflow: heading, intro and closing word for word", () => {
     "ผมใช้ AI เขียนโค้ด แต่ไม่ปล่อยให้ AI ตัดสินใจเอง ผมวางระบบทำงาน (harness) ให้ทุกงานผ่านขั้นตอนเดียวกันทุกครั้ง",
   );
   assert.equal(aiWorkflowClosing, "เดโม่ POS และไลน์ออเดอร์ในกิลด์สร้างด้วยวิธีนี้ทั้งหมด");
+  assert.match(aiWorkflowClosingList, /ในเว็บนี้/);
+  assert.doesNotMatch(aiWorkflowClosingList, /ในกิลด์/);
 });
 
 test("ai workflow: six points with their labels, sentences and tag lines in order", () => {
@@ -49,14 +53,14 @@ test("ai workflow: the panel renders heading, intro, every point with its tag li
   assert.match(panel, /aiWorkflowSteps\.map\(/);
   assert.match(panel, /<strong>\{step\.label\}:<\/strong> \{step\.text\}/);
   assert.match(panel, /className="ai-workflow-tags" lang="en">\s*\{step\.tags\}/);
-  assert.match(panel, /\{aiWorkflowClosing\}/);
+  assert.match(panel, /inList \? aiWorkflowClosingList : aiWorkflowClosing/);
   assert.doesNotMatch(panels, /processStages|function ProcessPanel/);
 });
 
 test("ai workflow: the library window and the list view both show it, the old process is gone", () => {
   const home = read("components/home/PortfolioHome.tsx");
-  // List view: h3 under its section h2. Library window: h4 under the window's h3 title, like the other windows.
-  assert.equal((home.match(/<AiWorkflowPanel level=\{3\} \/>/g) ?? []).length, 1);
+  // List view: h3 under its section h2 with inList. Library window: h4 under the window's h3 title, like the other windows.
+  assert.equal((home.match(/<AiWorkflowPanel level=\{3\} inList \/>/g) ?? []).length, 1);
   assert.equal((home.match(/<AiWorkflowPanel level=\{4\} \/>/g) ?? []).length, 1);
   assert.doesNotMatch(home, /ProcessPanel|ขั้นตอนงาน 3 ระยะ/);
   assert.doesNotMatch(read("data/portfolio.ts"), /processStages/);
@@ -81,7 +85,20 @@ test("ai workflow: headings renamed to วิธีทำงาน (Owner 2026-1
   const home = read("components/home/PortfolioHome.tsx");
   assert.match(home, /: "เทคโนโลยีและวิธีทำงาน",/);
   assert.match(home, /id="about-title">\s*แนวคิดและวิธีทำงาน\s*</);
-  assert.match(home, /href="#about" onClick=\{closeMenu\}>\s*แนวคิด &amp; วิธีทำงาน\s*</);
+  assert.match(home, /href="#about" onClick=\{closeMenu\}>\s*แนวคิด &amp; AI\s*</);
   assert.doesNotMatch(home, /ขั้นตอนส่งมอบงาน|แนวคิด &amp; ขั้นตอน|"เทคโนโลยีและขั้นตอนงาน"/);
   assert.match(read("town/townMap.ts"), /buildingId: "library", nameTh: "หอสมุด", purposeTh: "เทคโนโลยีและวิธีทำงาน"/);
+});
+
+test("ai workflow: links to the public agent-harness repo outside the tags list", () => {
+  assert.equal(HARNESS_REPO_URL, "https://github.com/endlesszotk-ai/agent-harness");
+  const panels = read("components/home/SitePanels.tsx");
+  const body = panels.slice(panels.indexOf("export function AiWorkflowPanel"));
+  const panel = body.slice(0, body.indexOf("\n}\n"));
+  const afterList = panel.slice(panel.indexOf("</ol>") + "</ol>".length);
+  assert.match(afterList, /href=\{HARNESS_REPO_URL\}/);
+  assert.match(afterList, /target="_blank"/);
+  assert.match(afterList, /rel="noopener noreferrer"/);
+  assert.match(afterList, /className="button button-secondary"/);
+  assert.match(afterList, /ดู Agent Harness บน GitHub ↗/);
 });

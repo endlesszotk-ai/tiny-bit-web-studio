@@ -26,7 +26,7 @@ test("career: jobs newest first, names and titles as on the resume, The Decaf on
     careerHistory.map((j) => `${j.company} | ${j.role} | ${j.period}`),
     [
       "The Decaf | Head Barista | ธ.ค. 2026 – ปัจจุบัน",
-      "Kradok Matcha | Owner & Operator | 2025 – ปัจจุบัน",
+      "Kradok Matcha | Owner & Operator | 2025 – ต.ค. 2026",
       "CoffeeCo | Branch Manager | 2024 – 2025",
       "Pacamara Coffee Roaster | Supervisor | 2023",
       "Pacamara Coffee Roaster | Bar Support | 2022",
@@ -79,15 +79,17 @@ test("coffee shop: its door opens a window, the town map walks there, the list v
   assert.match(home, /career: \{ kicker: "ร้านกาแฟ", title: "ประวัติงานสายกาแฟ", closeLabel: "ปิดหน้าต่างร้านกาแฟ" \}/);
   assert.match(home, /\{openWindow === "career" && <CareerPanel \/>\}/);
   assert.doesNotMatch(home, /section === "career"\) return/);
-  // List view: its own section, server-rendered with the rest.
+  // List view: its own section, server-rendered with the rest, using recruiter-first heading.
   const section = home.slice(home.indexOf('id="career"'), home.indexOf("</section>", home.indexOf('id="career"')));
   assert.match(section, /aria-labelledby="career-title"/);
-  assert.match(section, /id="career-title"[\s\S]*ประวัติงานสายกาแฟ/);
-  assert.match(section, /<CareerPanel level=\{3\} \/>/);
+  assert.match(section, /careerListSection\.title/);
+  assert.match(section, /<CareerPanel level=\{3\} showTechCv=\{false\} resumeButtonVariant="secondary" \/>/);
   assert.ok(home.indexOf('id="career"') < home.indexOf("</main>"), "inside the main content");
 
   // The panel renders every list from the data file and the block headings.
   const panel = read("components/home/CareerPanel.tsx");
+  assert.match(panel, /showTechCv = true/);
+  assert.match(panel, /\{showTechCv && \(/);
   for (const name of ["careerHistory", "careerSkills", "careerTraining", "careerCompetitions", "careerIntro"]) {
     assert.match(panel, new RegExp(`\\{?${name}`), `renders ${name}`);
   }
@@ -155,7 +157,7 @@ test("resume image: the Owner's file is served, opened full screen and downloada
   // Download: a plain link with the download attribute, beside the open button and in the viewer.
   assert.equal((viewer.match(/href=\{careerResumeImage\.src\} download=\{careerResumeImage\.downloadName\}/g) ?? []).length, 2);
   // Both views get it through the panel.
-  assert.match(read("components/home/CareerPanel.tsx"), /<ResumeImageViewer \/>/);
+  assert.match(read("components/home/CareerPanel.tsx"), /<ResumeImageViewer variant=\{resumeButtonVariant\} \/>/);
 });
 
 test("resume image buttons: at least 44px to tap, text passes AA", () => {
@@ -166,8 +168,10 @@ test("resume image buttons: at least 44px to tap, text passes AA", () => {
   const vars: Record<string, string> = {};
   for (const m of theme.matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-f]{3,6})\b/gi)) vars[m[1]] = m[2];
   const pairs: [string, string, string][] = [
-    ["--surface", "--accent", "open/download button"],
-    ["--surface", "--accent-hover", "open/download button hover"],
+    ["--surface", "--accent", "open button"],
+    ["--surface", "--accent-hover", "open button hover"],
+    ["--ink", "--surface", "download secondary button"],
+    ["--ink", "--amber-soft", "download secondary button hover"],
     ["--pixel-paper-cream", "--obsidian", "viewer bar button"],
     ["--pixel-paper-cream", "--obsidian-panel", "viewer bar button hover"],
   ];

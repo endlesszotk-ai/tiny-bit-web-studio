@@ -79,11 +79,34 @@
   white-space: nowrap;
 }
 
-.homeLink {
+.hudActions {
   flex: none;
   margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.homeLink {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
   /* 44px touch target (was 36px). */
   min-height: 44px;
+  padding: 2px 8px;
+  background: rgba(41, 45, 50, 0.92);
+  border: 2px solid #f4ebd8;
+  border-radius: 4px;
   color: #f4ebd8;
   font: inherit;
   font-weight: 700;
@@ -91,6 +114,10 @@
   white-space: nowrap;
   cursor: pointer;
   pointer-events: auto;
+}
+
+.cvLink {
+  border-color: #d99b59;
 }
 
 /* Leave room on the right of .hud when the top-row เมนู button is shown (Owner, 2026-12-26). */
@@ -772,9 +799,17 @@
  * box, every button still at least 44px to tap. The time/season badge hides
  * so the studio name, list button and menu stay on one row at 320px (Owner, 2026-12-26).
  */
+@media (max-width: 720px) {
+  .hudTime {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .hud {
-    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 6px;
     font-size: 12px;
   }
 
@@ -783,20 +818,36 @@
   }
 
   .badge {
+    margin-right: auto;
     letter-spacing: 0.02em;
   }
 
-  .hudTime {
-    display: none;
+  .hudActions {
+    flex-basis: 100%;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .hudActions .homeLink {
+    min-height: 44px;
+    padding: 2px 6px;
+    font-size: 11px;
   }
 
   .root:has(.edgeTabs) .hud {
     right: 74px;
   }
 
+  /* Playing: the two buttons take a full row under เมนู, so both fit at 320px. */
+  .root:has(.edgeTabs) .hudActions {
+    flex-basis: calc(100% + 66px);
+    margin-top: 14px;
+    margin-right: -66px;
+  }
+
   .select {
     padding: 12px;
-    padding-top: calc(max(8px, env(safe-area-inset-top)) + 52px);
+    padding-top: calc(max(8px, env(safe-area-inset-top)) + 92px);
   }
 
   .selectBox {

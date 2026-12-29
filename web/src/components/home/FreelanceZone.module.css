@@ -1,0 +1,123 @@
+.zoneHeadingBar {
+  padding: 28px 0 20px;
+  background: var(--surface);
+  border-top: 2px solid var(--ink);
+}
+
+.zoneHeading {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--pixel-font);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+
+.questFoldWrap {
+  padding: 0 0 clamp(36px, 6vw, 76px);
+  background: var(--surface);
+}
+
+.questDetails {
+  margin: 0;
+}
+
+.questSummaryWrap {
+  list-style: none;
+  cursor: pointer;
+}
+
+.questSummaryWrap::-webkit-details-marker {
+  display: none;
+}
+
+.questSummaryWrap:focus-visible {
+  outline: none;
+}
+
+.questSummaryWrap:focus-visible .questSummary {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.questSummaryBar {
+  display: flex;
+  justify-content: flex-start;
+  padding: 8px 0 16px;
+}
+
+.questSummary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.questSummary::-webkit-details-marker {
+  display: none;
+}
+
+.questSummary:hover {
+  background: var(--amber-soft);
+}
+
+.questSummary:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.questDetails[open] .summaryClosed {
+  display: none;
+}
+
+.questDetails:not([open]) .summaryOpen {
+  display: none;
+}
+
+.careerSummary {
+  padding: 16px 18px;
+  border: 2px solid var(--ink);
+  border-left-width: 6px;
+  border-radius: 2px;
+  background: var(--canvas);
+  font-family: var(--font-sans);
+}
+
+.careerSummaryHeading {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.careerSummaryText {
+  margin: 6px 0 0;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.careerCvBlock {
+  margin-top: 20px;
+}
+
+.careerPanelBlock {
+  margin-top: 24px;
+}

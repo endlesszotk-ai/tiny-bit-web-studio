@@ -33,6 +33,16 @@
   outline-offset: 3px;
 }
 
+.buttonSecondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.buttonSecondary:hover {
+  background: var(--amber-soft);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
 .viewer {
   width: 100vw;
   max-width: 100vw;

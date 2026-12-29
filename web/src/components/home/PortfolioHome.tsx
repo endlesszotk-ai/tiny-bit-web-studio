@@ -9,19 +9,20 @@
  */
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import TownScene, { type BuildingEntry } from "@/components/town/TownScene";
+import type { BuildingEntry } from "@/components/town/TownScene";
 // Static, not dynamic: the site's main content is behind these doors, so it must not wait for a late chunk.
 import InteriorScene from "@/components/town/InteriorScene";
 import LazyBoundary from "@/components/town/LazyBoundary";
 import { PixelStepWipe } from "@/components/PixelStepWipe";
 import { PixelIcon } from "@/components/PixelIcon";
-import { ProjectDetailModal } from "@/components/ProjectDetailModal";
+import { ProjectDetailModal, type ProjectTab } from "@/components/ProjectDetailModal";
 import { ModalShell } from "@/components/ModalShell";
 import { KeepWords } from "@/components/KeepWords";
 import { GuildQuestBoard } from "@/components/GuildQuestBoard";
 import { BriefBuilderModal } from "@/components/PortfolioModals";
-import { careerResumeImage, projects, techCv, type ProjectCaseStudy } from "@/data/portfolio";
+import { projects, techCv, type ProjectCaseStudy } from "@/data/portfolio";
 import { REPO_URL } from "@/data/qaSnapshot";
+import { careerListSection, freelanceZoneCopy } from "@/data/recruiter";
 import { bookCopy } from "@/data/stampBook";
 import { projectBriefTopic } from "@/lib/briefTopics";
 import { BUG_HUNT_KEY } from "@/town/bugHunt/questRun";
@@ -32,8 +33,13 @@ import { SHOW_RESUME } from "@/town/townDialog";
 import { STAMP_KEY } from "@/town/townSave";
 import { hasGalleryPhotos } from "@/data/gallery";
 import { CareerPanel } from "./CareerPanel";
+import { CvChoice } from "./CvChoice";
 import { GalleryPanel } from "./GalleryPanel";
+import { MobileCliWorkflow } from "./MobileCliWorkflow";
+import { NextTechnicalFocus } from "./NextTechnicalFocus";
+import { ProofStrip } from "./ProofStrip";
 import { QaSnapshot } from "./QaSnapshot";
+import zoneStyles from "./FreelanceZone.module.css";
 import {
   AboutPanel,
   AiWorkflowPanel,
@@ -47,6 +53,10 @@ import {
   WorksPanel,
 } from "./SitePanels";
 
+// Loaded dynamically (SSR kept) so /?view=list does not download the town until requested.
+const TownScene = dynamic(() => import("@/components/town/TownScene"), {
+  loading: () => <div style={{ position: "fixed", inset: 0 }} aria-hidden="true" />,
+});
 // The gallery map loads only once the hero walks in.
 const GalleryScene = dynamic(() => import("@/components/town/GalleryScene"), { ssr: false });
 const TarotRoomScene = dynamic(() => import("@/components/town/tarot/TarotRoomScene"), { ssr: false });
@@ -75,12 +85,17 @@ const WINDOWS: Record<WindowId, { kicker: string; title: string; closeLabel: str
 
 const NO_SCRIPT_CSS = "<style>#town-view{display:none!important}#list-view{display:block!important}</style>";
 
-export default function PortfolioHome() {
-  const [view, setView] = useState<View>("game");
+export default function PortfolioHome({ initialView = "game" }: { initialView?: View } = {}) {
+  const [view, setView] = useState<View>(initialView);
+  const [townWanted, setTownWanted] = useState(initialView === "game");
   const [menuOpen, setMenuOpen] = useState(false);
   const [openWindow, setOpenWindow] = useState<WindowId | null>(null);
   const [shopTab, setShopTab] = useState<ShopTab>("pricing");
-  const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
+  const [selectedProject, setSelectedProject] = useState<{
+    project: ProjectCaseStudy;
+    tab: ProjectTab;
+    seq: number;
+  } | null>(null);
   const [wipeKey, setWipeKey] = useState(0);
   const [briefOpen, setBriefOpen] = useState(false);
   const [briefTopic, setBriefTopic] = useState(DEFAULT_BRIEF_TOPIC);
@@ -95,6 +110,17 @@ export default function PortfolioHome() {
   /** The building window to reopen once a project or the brief helper closes. */
   const returnWindowRef = useRef<WindowId | null>(null);
   const pendingHashRef = useRef<string | null>(null);
+  const questDetailsRef = useRef<HTMLDetailsElement | null>(null);
+
+  const scrollToListHash = useCallback((hash: string) => {
+    if (!hash) return;
+    if (hash === "guild-quest-board" && questDetailsRef.current) {
+      questDetailsRef.current.open = true;
+    }
+    window.requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({ behavior: "instant" });
+    });
+  }, []);
 
   // ?view=list (and the old ?view=resume link) opens the list view.
   useEffect(() => {
@@ -110,13 +136,35 @@ export default function PortfolioHome() {
     if (view !== "list" || !pendingHashRef.current) return;
     const hash = pendingHashRef.current;
     pendingHashRef.current = null;
-    window.requestAnimationFrame(() => {
-      document.getElementById(hash)?.scrollIntoView({ behavior: "instant" });
-    });
-  }, [view]);
+    scrollToListHash(hash);
+  }, [view, scrollToListHash]);
+
+  useEffect(() => {
+    if (view !== "list") return;
+    const onHashChange = () => {
+      const hash = window.location.hash.slice(1);
+      if (hash === "guild-quest-board") scrollToListHash(hash);
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target.closest('a[href="#guild-quest-board"]') : null;
+      if (!target) return;
+      event.preventDefault();
+      if (window.location.hash !== "#guild-quest-board") {
+        window.history.replaceState(null, "", "#guild-quest-board");
+      }
+      scrollToListHash("guild-quest-board");
+    };
+    window.addEventListener("hashchange", onHashChange);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+      document.removeEventListener("click", onClick);
+    };
+  }, [view, scrollToListHash]);
 
   const showView = useCallback((next: View) => {
     setMenuOpen(false);
+    if (next === "game") setTownWanted(true);
     setView(next);
     const url = new URL(window.location.href);
     if (next === "list") url.searchParams.set("view", "list");
@@ -144,11 +192,11 @@ export default function PortfolioHome() {
 
   const closeWindow = useCallback(() => setOpenWindow(null), []);
 
-  const openProject = useCallback((project: ProjectCaseStudy) => {
+  const openProject = useCallback((project: ProjectCaseStudy, tab: ProjectTab = "demo") => {
     returnWindowRef.current = openWindowRef.current;
     setOpenWindow(null);
     setWipeKey((k) => k + 1);
-    setSelectedProject(project);
+    setSelectedProject((prev) => ({ project, tab, seq: (prev?.seq ?? 0) + 1 }));
   }, []);
 
   const openBrief = useCallback((topic?: string) => {
@@ -226,14 +274,18 @@ export default function PortfolioHome() {
       <noscript dangerouslySetInnerHTML={{ __html: NO_SCRIPT_CSS }} />
 
       <div id="town-view" hidden={view !== "game"}>
-        <TownScene
-          onOpenSection={onOpenSection}
-          paused={paused}
-          active={view === "game" && !inside}
-          onShowList={showList}
-          onEnterBuilding={setInside}
-          inside={view === "game" ? (inside?.buildingId ?? null) : null}
-        />
+        {townWanted && (
+          <LazyBoundary onFail={showList}>
+            <TownScene
+              onOpenSection={onOpenSection}
+              paused={paused}
+              active={view === "game" && !inside}
+              onShowList={showList}
+              onEnterBuilding={setInside}
+              inside={view === "game" ? (inside?.buildingId ?? null) : null}
+            />
+          </LazyBoundary>
+        )}
         {inside?.buildingId === GALLERY_BUILDING_ID && (
           <LazyBoundary onFail={leaveBuilding}>
             <GalleryScene {...inside} active={view === "game" && !paused} onExit={leaveBuilding} onShowList={showList} />
@@ -291,21 +343,33 @@ export default function PortfolioHome() {
                   <a className="nav-item" href="#work" onClick={closeMenu}>
                     ผลงาน
                   </a>
-                  <a className="nav-item" href="#services" onClick={closeMenu}>
-                    บริการและราคา
+                  <a className="nav-item" href="#engineering-qa" onClick={closeMenu}>
+                    Engineering &amp; QA
                   </a>
                   <a className="nav-item" href="#about" onClick={closeMenu}>
-                    แนวคิด &amp; วิธีทำงาน
+                    แนวคิด &amp; AI
+                  </a>
+                  <a className="nav-item" href="#career" onClick={closeMenu}>
+                    ประสบการณ์
+                  </a>
+                  <a className="nav-item" href="#services" onClick={closeMenu}>
+                    รับงานอิสระ
                   </a>
                 </div>
-                {/* Back to town sits beside the brief button, as prominent (Owner, 2026-12-17). */}
+                {/* Back to town sits beside the CV link (Owner, 2026-12-17). */}
                 <div className="nav-actions">
                   <button type="button" className="nav-cta nav-cta-town" onClick={showTown}>
                     <span aria-hidden="true">←</span> กลับไปที่เมือง
                   </button>
-                  <button type="button" className="nav-cta" onClick={openBriefDefault}>
-                    เตรียมบรีฟ <span aria-hidden="true">↗</span>
-                  </button>
+                  <a
+                    className="nav-cta nav-cta-cv"
+                    href={techCv.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeMenu}
+                  >
+                    Tech &amp; AI Product CV (PDF) <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               </div>
               <div className="nav-header-end">
@@ -317,6 +381,7 @@ export default function PortfolioHome() {
                   aria-label="GitHub repository ของเว็บนี้ (เปิดแท็บใหม่)"
                 >
                   <PixelIcon name="github" />
+                  <span className="nav-icon-link-label">GitHub</span>
                 </a>
                 <button
                   className="menu-toggle"
@@ -337,20 +402,21 @@ export default function PortfolioHome() {
         <main id="main-content">
           <section className="world-hero-section compact-hero" aria-labelledby="hero-title">
             <div className="container">
-              <a className="button button-secondary hero-cv-link" href={techCv.src} target="_blank" rel="noopener noreferrer">
-                Tech CV (PDF) <span aria-hidden="true">↗</span>
-              </a>
               <div className="world-hero-intro">
                 <IntroPanel headline="h1" />
                 <div className="world-hero-links">
                   <a className="button button-primary" href="#work">
                     ดูผลงาน ({projects.length}) <span aria-hidden="true">↓</span>
                   </a>
-                  <a className="button button-secondary" href="#services">
-                    เทียบแพ็กเกจ &amp; ราคา
+                  <a className="button button-secondary" href={techCv.src} target="_blank" rel="noopener noreferrer">
+                    Tech &amp; AI Product CV (PDF) <span aria-hidden="true">↗</span>
+                  </a>
+                  <a className="hero-qa-link" href="#engineering-qa">
+                    Engineering &amp; QA <span aria-hidden="true">↓</span>
                   </a>
                 </div>
               </div>
+              <ProofStrip />
             </div>
           </section>
 
@@ -364,28 +430,9 @@ export default function PortfolioHome() {
                   </h2>
                 </div>
               </div>
-              <WorksPanel level={3} fromList onOpenProject={openProject} onStartBrief={startBrief} />
+              <WorksPanel level={3} fromList onOpenProject={openProject} />
             </div>
           </section>
-
-          <section className="studio-hub-section" id="services" aria-labelledby="services-title">
-            <div className="container">
-              <div className="compact-section-head">
-                <div>
-                  <p className="section-kicker">Services &amp; Pricing Scope</p>
-                  <h2 className="section-title" id="services-title">
-                    ขอบเขตบริการและแพ็กเกจเริ่มต้น
-                  </h2>
-                </div>
-              </div>
-              <PricingPanel level={3} onStartBrief={startBrief} />
-              <div className="home-list-block">
-                <ServicesPanel level={3} />
-              </div>
-            </div>
-          </section>
-
-          <GuildQuestBoard onStartBrief={startBrief} />
 
           <section className="studio-hub-section" id="about" aria-labelledby="about-title">
             <div className="container">
@@ -397,32 +444,27 @@ export default function PortfolioHome() {
                   </h2>
                 </div>
               </div>
-              <AboutPanel level={3} />
+              <div className="home-list-block" id="engineering-qa">
+                <QaSnapshot level={3} />
+              </div>
+              <div className="home-list-block">
+                <MobileCliWorkflow />
+              </div>
+              <div className="home-list-block">
+                <AboutPanel level={3} />
+              </div>
               <div className="home-list-block">
                 <TechStackPanel />
               </div>
               <div className="home-list-block">
-                <AiWorkflowPanel level={3} />
+                <AiWorkflowPanel level={3} inList />
               </div>
               <div className="home-list-block">
-                <QaSnapshot level={3} />
+                <NextTechnicalFocus />
               </div>
               <div className="home-list-block" id="resume">
                 <h3 className="home-list-subtitle">เรซูเม่</h3>
-                <ul className="home-cv-list">
-                  <li>
-                    <a className="button button-primary" href={techCv.src} target="_blank" rel="noopener noreferrer">
-                      Tech &amp; AI Product CV (PDF) <span aria-hidden="true">↗</span>
-                    </a>
-                    <p>สำหรับตำแหน่งสาย Tech / AI / Product</p>
-                  </li>
-                  <li>
-                    <a className="button button-secondary" href={careerResumeImage.src} target="_blank" rel="noopener noreferrer">
-                      Coffee &amp; F&amp;B Resume (PNG) <span aria-hidden="true">↗</span>
-                    </a>
-                    <p>สำหรับงานสาย F&amp;B / บาริสต้า</p>
-                  </li>
-                </ul>
+                <CvChoice />
               </div>
               {SHOW_RESUME && (
                 <div className="home-list-block">
@@ -436,13 +478,24 @@ export default function PortfolioHome() {
             <div className="container">
               <div className="compact-section-head">
                 <div>
-                  <p className="section-kicker">Coffee Career</p>
+                  <p className="section-kicker">{careerListSection.kicker}</p>
                   <h2 className="section-title" id="career-title">
-                    ประวัติงานสายกาแฟ
+                    {careerListSection.title}
                   </h2>
                 </div>
               </div>
-              <CareerPanel level={3} />
+              <div className={zoneStyles.careerSummary}>
+                <h3 className={zoneStyles.careerSummaryHeading}>{careerListSection.summaryHeading}</h3>
+                <p className={zoneStyles.careerSummaryText}>
+                  <KeepWords text={careerListSection.summaryText} />
+                </p>
+              </div>
+              <div className={zoneStyles.careerCvBlock}>
+                <CvChoice />
+              </div>
+              <div className={zoneStyles.careerPanelBlock}>
+                <CareerPanel level={3} showTechCv={false} resumeButtonVariant="secondary" />
+              </div>
             </div>
           </section>
 
@@ -461,6 +514,43 @@ export default function PortfolioHome() {
               </div>
             </section>
           )}
+
+          <div className={zoneStyles.zoneHeadingBar}>
+            <div className="container">
+              <p className={zoneStyles.zoneHeading}>{freelanceZoneCopy.heading}</p>
+            </div>
+          </div>
+
+          <section className="studio-hub-section" id="services" aria-labelledby="services-title">
+            <div className="container">
+              <div className="compact-section-head">
+                <div>
+                  <p className="section-kicker">Services &amp; Pricing Scope</p>
+                  <h2 className="section-title" id="services-title">
+                    ขอบเขตบริการและแพ็กเกจเริ่มต้น
+                  </h2>
+                </div>
+              </div>
+              <PricingPanel level={3} onStartBrief={startBrief} />
+              <div className="home-list-block">
+                <ServicesPanel level={3} />
+              </div>
+            </div>
+          </section>
+
+          <div className={zoneStyles.questFoldWrap}>
+            <details ref={questDetailsRef} className={zoneStyles.questDetails}>
+              <summary className={`container ${zoneStyles.questSummaryWrap}`}>
+                <span className={zoneStyles.questSummaryBar}>
+                  <span className={zoneStyles.questSummary}>
+                    <span className={zoneStyles.summaryClosed}>{freelanceZoneCopy.questSummaryClosed}</span>
+                    <span className={zoneStyles.summaryOpen}>{freelanceZoneCopy.questSummaryOpen}</span>
+                  </span>
+                </span>
+              </summary>
+              <GuildQuestBoard onStartBrief={startBrief} />
+            </details>
+          </div>
         </main>
 
         <footer className="site-footer compact-footer" id="contact">
@@ -468,9 +558,9 @@ export default function PortfolioHome() {
             <div className="compact-footer-cta">
               <div>
                 <p className="footer-kicker">Start a Conversation</p>
-                <h2><KeepWords text="พร้อมเริ่มพูดคุยโปรเจกต์ของคุณแล้วหรือยัง?" /></h2>
+                <h2><KeepWords text="ติดต่อเพื่อพูดคุยโอกาสทำงานหรือโปรเจกต์" /></h2>
                 <p className="footer-desc">
-                  กดเปิดเครื่องมือเตรียมบรีฟเพื่อจัดข้อความสรุปขอบเขตและคัดลอกส่งพูดคุยได้ทันที
+                  ดาวน์โหลด CV ดูโค้ดบน GitHub หรือติดต่อทาง LINE และอีเมลได้ทันที ส่วนงานอิสระมีเครื่องมือเตรียมบรีฟในแถวด้านล่าง
                 </p>
               </div>
               <ContactPanel tone="dark" onOpenBrief={openBriefDefault} />
@@ -507,7 +597,7 @@ export default function PortfolioHome() {
             <AboutPanel />
           </>
         )}
-        {openWindow === "works" && <WorksPanel onOpenProject={openProject} onStartBrief={startBrief} />}
+        {openWindow === "works" && <WorksPanel onOpenProject={openProject} />}
         {openWindow === "services" && (
           <>
             <div className="modal-tabs" role="tablist" aria-label="เลือกดูแพ็กเกจหรือบริการ">
@@ -560,7 +650,13 @@ export default function PortfolioHome() {
         )}
       </ModalShell>
 
-      <ProjectDetailModal project={selectedProject} onClose={closeProject} onInquireProject={inquireProject} />
+      <ProjectDetailModal
+        project={selectedProject?.project ?? null}
+        initialTab={selectedProject?.tab ?? "demo"}
+        openKey={selectedProject?.seq ?? 0}
+        onClose={closeProject}
+        onInquireProject={inquireProject}
+      />
       <BriefBuilderModal isOpen={briefOpen} briefTopic={briefTopic} onChangeTopic={setBriefTopic} onClose={closeBrief} />
       <PixelStepWipe triggerKey={wipeKey} />
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">

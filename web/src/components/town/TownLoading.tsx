@@ -88,7 +88,7 @@ export default function TownLoading({ artReady, reducedMotion, soundOn, onSound,
           Sirichok Ponsuwan
           <span className={styles.studio}>Portfolio</span>
         </h2>
-        <p className={styles.tagline}>Freelance Web &amp; Product Developer</p>
+        <p className={styles.tagline}>AI-First Full-Stack Builder &amp; Product Engineer</p>
         <div
           className={styles.bar}
           role="progressbar"
@@ -133,7 +133,7 @@ export default function TownLoading({ artReady, reducedMotion, soundOn, onSound,
             href="?view=list#work"
             onPointerDown={(e) => e.stopPropagation()}
           >
-            อ่านแบบรายการ
+            ดูพอร์ตแบบอ่านไว (HR)
           </a>
         </div>
       </div>

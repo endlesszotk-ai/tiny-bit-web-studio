@@ -11,6 +11,7 @@ import type { TarotApiResponse } from "@/lib/tarot/tarotEngine";
 import {
   TAROT_ADVICE_HEADING,
   TAROT_ORIENTATION_LABELS,
+  getAiSkippedNotice,
   type TarotReaderPage,
 } from "@/lib/tarot/tarotUi";
 
@@ -20,6 +21,7 @@ export interface TarotCardStageProps {
   suitLabel: string;
   reversed: boolean;
   showOrientation?: boolean;
+  large?: boolean;
 }
 
 export function TarotCardStage({
@@ -28,13 +30,14 @@ export function TarotCardStage({
   suitLabel,
   reversed,
   showOrientation = true,
+  large = false,
 }: TarotCardStageProps) {
   const orientationLabel = reversed
     ? TAROT_ORIENTATION_LABELS.reversed
     : TAROT_ORIENTATION_LABELS.upright;
 
   return (
-    <div className={styles.readerStage}>
+    <div className={`${styles.readerStage} ${large ? styles.readerStageLarge : ""}`}>
       <div className={styles.readerStageCard}>
         <TarotCardSprite
           cardId={cardId}
@@ -42,10 +45,11 @@ export function TarotCardStage({
           suitLabel={suitLabel}
           reversed={reversed}
           scale={2}
+          large={large}
           showLabels={false}
         />
       </div>
-      <div className={styles.readerStageMeta}>
+      <div className={`${styles.readerStageMeta} ${large ? styles.readerStageMetaLarge : ""}`}>
         <p className={styles.readerStageName}>{nameTh}</p>
         {suitLabel.length > 0 && <p className={styles.readerStageSuit}>{suitLabel}</p>}
         {showOrientation && (
@@ -187,6 +191,8 @@ export function TarotReaderSheet({
     </>
   );
 
+  const aiSkippedNotice = getAiSkippedNotice(reading);
+
   return (
     <TarotSheet
       isOpen={isOpen}
@@ -199,6 +205,12 @@ export function TarotReaderSheet({
     >
       <div aria-live="polite">
         <div key={safeIndex} className={styles.readerPage}>
+          {isFirst && aiSkippedNotice !== null && (
+            <p className={styles.aiNotice} role="status">
+              {aiSkippedNotice}
+            </p>
+          )}
+
           {currentPage.kind === "card" && (() => {
             const drawn = cards.find((item) => item.position === currentPage.position);
             if (drawn === undefined) return null;
@@ -210,6 +222,7 @@ export function TarotReaderSheet({
                   nameTh={meta.nameTh}
                   suitLabel={meta.suitLabel}
                   reversed={drawn.reversed}
+                  large
                 />
                 <p className={styles.readerText}>{readingFor(reading, drawn.position)}</p>
               </>
@@ -228,6 +241,7 @@ export function TarotReaderSheet({
                 suitLabel={essenceCard.suitLabel}
                 reversed={false}
                 showOrientation={false}
+                large
               />
               <p className={styles.readerText}>{reading.essenceNote}</p>
             </>

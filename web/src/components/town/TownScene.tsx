@@ -347,7 +347,7 @@ import TownLoading from "./TownLoading";
 import Festival from "./Festival";
 import LazyBoundary from "./LazyBoundary";
 import TouchControls, { type CombatStatus } from "./TouchControls";
-import { jaiWelcome } from "@/data/portfolio";
+import { jaiWelcome, techCv } from "@/data/portfolio";
 import {
   afterTownLine,
   nextPickerPage,
@@ -4703,9 +4703,22 @@ export default function TownScene({
           {env.forced ? " (ทดสอบ)" : ""}
         </span>
         {onShowList && !hudCovered && (
-          <button type="button" className={styles.homeLink} onClick={onShowList}>
-            อ่านแบบรายการ
-          </button>
+          <div className={styles.hudActions}>
+            <button type="button" className={styles.homeLink} onClick={onShowList}>
+              ดูพอร์ตแบบอ่านไว (HR)
+            </button>
+            <a
+              className={`${styles.homeLink} ${styles.cvLink}`}
+              href={techCv.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                if (e.detail > 0) focusGame();
+              }}
+            >
+              Tech CV (PDF) <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         )}
       </div>
 

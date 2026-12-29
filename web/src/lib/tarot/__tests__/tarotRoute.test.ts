@@ -290,7 +290,7 @@ describe("POST /api/tarot", () => {
     assert.equal(fetchCalls, 1);
 
     const ipLimited = nextIp();
-    for (let i = 0; i < 5; i += 1) {
+    for (let i = 0; i < 20; i += 1) {
       await POST(
         makeRequest(
           { topic: "today", spread: "one", allowReversed: true, cards: ONE_CARD },
@@ -355,7 +355,7 @@ describe("POST /api/tarot", () => {
     assert.equal(data.rejectedQuestion, true);
   });
 
-  it("rate limits 6th request per IP, allows another IP, and resets after 24h", async (t) => {
+  it("rate limits 21st request per IP, allows another IP, and resets after 24h", async (t) => {
     t.mock.timers.enable({ apis: ["Date"] });
     t.after(() => {
       t.mock.timers.reset();
@@ -371,7 +371,7 @@ describe("POST /api/tarot", () => {
       cards: THREE_CARDS,
     };
 
-    for (let i = 0; i < 5; i += 1) {
+    for (let i = 0; i < 20; i += 1) {
       const res = await POST(makeRequest(reqBody, ipA));
       const data = parseJsonRecord(await res.text());
       assert.equal(data.source, "gemini");

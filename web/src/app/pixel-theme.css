@@ -153,19 +153,32 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
+  gap: 6px;
+  min-width: 44px;
   height: 44px;
+  padding: 0 10px;
   flex-shrink: 0;
   border: 2px solid var(--ink);
   border-radius: 2px;
   background: var(--surface);
   color: var(--ink);
-  font-size: 20px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
   box-shadow: 3px 3px 0 var(--surface-muted);
   transition:
     transform var(--motion-press) var(--ease-pixel-1),
     box-shadow var(--motion-press) var(--ease-pixel-1),
     background var(--motion-micro) var(--ease-out);
+}
+
+.nav-icon-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 .nav-icon-link:hover {
@@ -323,11 +336,21 @@ main {
   margin-bottom: 24px;
 }
 
-.hero-cv-link {
+.hero-qa-link {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   min-height: 44px;
-  margin-bottom: 16px;
+  padding: 0 4px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-qa-link:hover {
+  color: var(--accent-hover);
 }
 
 .hero-role {
@@ -618,12 +641,12 @@ main {
   cursor: pointer;
 }
 
-/* Back to town beside the brief button (Owner, 2026-12-17): the same dark
-   pixel button, with an amber shadow so the two read as a pair. */
+/* Back to town beside the CV link: CV uses the primary accent fill so it
+   stands out most prominently; back to town keeps the dark button with amber shadow. */
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -637,7 +660,19 @@ main {
   color: var(--ink);
 }
 
-@media (max-width: 860px) {
+.nav-cta-cv {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.nav-cta-cv:hover {
+  background: var(--accent-hover);
+  color: var(--surface);
+}
+
+@media (max-width: 1200px) {
   .nav-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -650,10 +685,12 @@ main {
     margin-top: 0;
     min-height: 44px;
     padding: 8px 10px;
+    white-space: normal;
+    text-align: center;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 520px) {
   .nav-actions {
     grid-template-columns: 1fr;
   }
@@ -750,18 +787,19 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 8px 10px;
 }
 
 .compact-work-actions .button {
-  min-height: 40px;
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 8px 14px;
   font-size: 13.5px;
 }
 
 /* The full-screen demo link (LINE Direct Ordering) keeps a 44px tap target. */
-.compact-work-actions .compact-demo-link {
+.compact-work-actions .compact-demo-link,
+.compact-work-actions .compact-github-link {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -769,6 +807,11 @@ main {
 }
 .compact-work-actions .compact-detail-btn {
   min-height: 44px;
+  padding: 0 4px;
+}
+
+.compact-work-flow {
+  margin-top: 20px;
 }
 
 .studio-hub-section {
@@ -995,13 +1038,58 @@ main {
   }
 }
 
-@media (max-width: 860px) {
-  .container,
+@media (min-width: 1201px) {
   .nav-shell {
-    width: min(100% - 32px, 600px);
+    gap: 10px;
   }
 
+  .nav-links {
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .nav-link-group {
+    gap: 14px;
+  }
+
+  .nav-item {
+    font-size: 13px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .nav-cta {
+    padding: 8px 10px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+
+  .brand-wordmark {
+    font-size: 9.5px;
+  }
+
+  .nav-icon-link {
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1200px) {
   .nav-shell {
+    width: min(100% - 32px, 600px);
     gap: 10px;
   }
 
@@ -1012,6 +1100,18 @@ main {
 
   .brand-wordmark {
     font-size: 9.5px;
+  }
+
+  .nav-item {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 860px) {
+  .container {
+    width: min(100% - 32px, 600px);
   }
 
   .compact-projects-section,
@@ -1028,13 +1128,6 @@ main {
   .goal-btn {
     min-height: 44px;
   }
-
-  .nav-item {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-
 }
 
 @media (max-width: 380px) {
@@ -1063,6 +1156,12 @@ main {
     font-size: 8px;
     line-height: 1.3;
     white-space: normal;
+  }
+
+  .nav-icon-link {
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 12px;
   }
 }
 
@@ -1112,6 +1211,24 @@ main {
   margin-top: 28px;
 }
 
+/* The header grew a text label on the GitHub button: let the wordmark wrap rather than push the menu off screen. */
+@media (max-width: 1200px) {
+  .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .brand-wordmark {
+    min-width: 0;
+    white-space: normal;
+  }
+}
+
+.modal-body > .about-stack-block:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
 .home-list-subtitle {
   margin: 24px 0 12px;
   font-size: 1.1rem;
@@ -1124,6 +1241,32 @@ main {
   gap: 12px;
   margin: 0 0 16px;
   padding: 0 0 0 1.6em;
+}
+
+.ai-workflow .ai-workflow-list {
+  counter-reset: ai-step;
+  list-style: none;
+  padding-left: 0;
+}
+
+.ai-workflow .ai-workflow-item {
+  counter-increment: ai-step;
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: baseline;
+}
+
+.ai-workflow .ai-workflow-item::before {
+  content: counter(ai-step, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-workflow .ai-workflow-item .ai-workflow-tags {
+  grid-column: 2;
 }
 
 .ai-workflow-item::marker {
@@ -1162,11 +1305,27 @@ main {
   color: var(--ink-secondary);
 }
 
+.home-contact-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .home-contact-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+}
+
+.home-contact-row-secondary {
+  gap: 8px;
+}
+
+.home-contact-quiet {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.9;
 }
 
 /* Project card: problem, what it solves, architecture. */
@@ -1182,6 +1341,50 @@ main {
 .compact-work-brief .case-stack-line {
   display: block;
   margin-top: 4px;
+}
+
+.project-brief-dl dt:first-child {
+  margin-top: 0;
+}
+
+/* Compact 3-row quick summary on cards and modal top. */
+.compact-work-quick {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--canvas);
+}
+
+.compact-work-quick-row {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: baseline;
+}
+
+.compact-work-quick dt {
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.compact-work-quick dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 420px) {
+  .compact-work-quick-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
 }
 
 /* List view: the two resumes. */

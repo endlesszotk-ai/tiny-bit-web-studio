@@ -1469,7 +1469,7 @@ test("home page is the town: doors open windows, the list view has the old copy,
   assert.doesNotMatch(scene, /from "next\/link"|LAB<|ฉากทดลอง/);
   // Old copy and prices word for word; the Fastwork button reads the env link only.
   const panels = readFileSync(new URL("../../components/home/SitePanels.tsx", import.meta.url), "utf8");
-  assert.match(panels, /ออกแบบและพัฒนาเว็บแอปที่คิดจากหน้างานจริง/);
+  assert.match(panels, /พัฒนาเว็บแอปและระบบ AI ที่ใช้งานได้จริงจากโจทย์หน้างาน/);
   assert.match(panels, /One-page Website \(อ้างอิงเริ่มต้น 2,500 บาท\)/);
   assert.match(panels, /Business Website \(อ้างอิงเริ่มต้น 5,500 บาท\)/);
   assert.match(panels, /resolveFastworkCta\(process\.env\.NEXT_PUBLIC_FASTWORK_URL\)/);
@@ -1544,17 +1544,30 @@ test("hero select: how to play, with the real keys", () => {
   assert.match(src, /const bPress = useCallback\(\(\) => \{[\s\S]{0,540}pressB\(\);/);
 });
 
-test("list view: back to town sits beside the brief button, as prominent", () => {
+test("list view: back to town sits beside the CV link, with CV most prominent", () => {
   const home = readFileSync(new URL("../../components/home/PortfolioHome.tsx", import.meta.url), "utf8");
   const nav = home.slice(home.indexOf('className="nav-link-group"'), home.indexOf("</nav>"));
   const group = nav.slice(0, nav.indexOf('className="nav-actions"'));
   assert.ok(!group.includes("กลับไปที่เมือง"), "not among the section links");
+  assert.deepEqual(
+    [...group.matchAll(/href="(#[^"]+)"/g)].map((m) => m[1]),
+    ["#work", "#engineering-qa", "#about", "#career", "#services"],
+  );
   const actions = nav.slice(nav.indexOf('className="nav-actions"'));
-  assert.ok(actions.indexOf("กลับไปที่เมือง") < actions.indexOf("เตรียมบรีฟ"));
+  assert.ok(actions.indexOf("กลับไปที่เมือง") < actions.indexOf("Tech &amp; AI Product CV (PDF)"));
   assert.match(actions, /className="nav-cta nav-cta-town" onClick=\{showTown\}/);
+  assert.match(actions, /className="nav-cta nav-cta-cv"\s+href=\{techCv\.src\}\s+target="_blank"\s+rel="noopener noreferrer"/);
   const css = readFileSync(new URL("../../app/pixel-theme.css", import.meta.url), "utf8");
   assert.match(css, /\.nav-cta-town \{\s*box-shadow: 3px 3px 0 var\(--amber\);/);
+  assert.match(css, /\.nav-cta-cv \{\s*background: var\(--accent\);/);
   assert.match(css, /\.nav-actions \.nav-cta \{[^}]*min-height: 44px;/);
+});
+
+test("town HUD: quick-read HR list button and Tech CV link sit together", () => {
+  const scene = readFileSync(new URL("../../components/town/TownScene.tsx", import.meta.url), "utf8");
+  assert.match(scene, /ดูพอร์ตแบบอ่านไว \(HR\)/);
+  assert.match(scene, /href=\{techCv\.src\}\s+target="_blank"\s+rel="noopener noreferrer"/);
+  assert.match(scene, /Tech CV \(PDF\)/);
 });
 
 test("text box: on a sideways phone it stands beside the pad, not above it", () => {

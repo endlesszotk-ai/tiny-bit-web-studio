@@ -197,6 +197,20 @@
   animation: readerPageFade 150ms ease both;
 }
 
+.aiNotice {
+  margin: 0;
+  padding: 10px 12px;
+  border: 2px solid var(--pixel-retro-amber);
+  border-left-width: 6px;
+  border-radius: 2px;
+  background: var(--amber-soft);
+  color: var(--pixel-ink-charcoal);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
 .readerStage {
   display: flex;
   flex-direction: row;
@@ -210,9 +224,15 @@
     var(--tarot-surface);
 }
 
+.readerStageLarge {
+  flex-direction: column;
+  text-align: center;
+}
+
 .readerStageCard {
   flex: 0 0 auto;
   line-height: 0;
+  max-width: 100%;
 }
 
 .readerStageMeta {
@@ -223,6 +243,11 @@
   min-width: 0;
   flex: 1 1 auto;
   text-align: left;
+}
+
+.readerStageMetaLarge {
+  align-items: center;
+  text-align: center;
 }
 
 .readerStageName {

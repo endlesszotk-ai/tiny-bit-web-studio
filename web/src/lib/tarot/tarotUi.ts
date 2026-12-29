@@ -129,6 +129,18 @@ export interface RequestTarotReadingInput {
   signal?: AbortSignal;
 }
 
+export function getAiSkippedNotice(reading: TarotApiResponse): string | null {
+  if (reading.source !== "local") return null;
+  switch (reading.fallbackReason) {
+    case "rate_limit":
+      return "รอบนี้ AI ไม่ได้อ่านคำถาม เพราะใช้ครบโควตาของวันนี้แล้ว คำทำนายนี้เป็นความหมายไพ่ทั่วไปครับ";
+    case "timeout":
+      return "รอบนี้ AI ไม่ได้อ่านคำถาม เพราะตอบช้าเกินเวลา คำทำนายนี้เป็นความหมายไพ่ทั่วไปครับ";
+    default:
+      return "รอบนี้ AI ไม่ได้อ่านคำถาม เพราะเชื่อมต่อไม่ได้ชั่วคราว คำทำนายนี้เป็นความหมายไพ่ทั่วไปครับ";
+  }
+}
+
 export function getAtlasCell(index: number): AtlasCell {
   if (!Number.isInteger(index) || index < 0 || index > TAROT_CARD_BACK_INDEX) {
     throw new RangeError(`Atlas index must be an integer in 0..${TAROT_CARD_BACK_INDEX}, received ${index}`);

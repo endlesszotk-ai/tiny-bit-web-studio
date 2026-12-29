@@ -776,7 +776,7 @@ export default function RoomScene({
         <span className={town.badge}>{room.title}</span>
         {onShowList && (
           <button type="button" className={`${town.homeLink} ${styles.hudButton}`} onClick={onShowList}>
-            อ่านแบบรายการ
+            ดูพอร์ตแบบอ่านไว (HR)
           </button>
         )}
         <button type="button" className={`${town.homeLink} ${styles.hudButton}`} onClick={startOut}>
@@ -805,7 +805,7 @@ export default function RoomScene({
             </div>
             <p className={town.text} aria-live="polite" onClick={readOn}>
               {text.slice(0, shown)}
-              {typing && <span className={town.caret}>▌</span>}
+              {typing && shown > 0 && <span className={town.caret}>▌</span>}
             </p>
             <div className={town.choices}>
               {roomChoices(room.talk, talk).map((c, i) => (

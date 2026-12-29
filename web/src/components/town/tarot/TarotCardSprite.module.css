@@ -12,6 +12,18 @@
   perspective: 600px;
 }
 
+.stageLarge {
+  width: 244px;
+  height: 404px;
+}
+
+@media (max-width: 339px) {
+  .stageLarge {
+    width: 196px;
+    height: 324px;
+  }
+}
+
 .cross {
   transform: rotate(90deg);
 }
@@ -51,6 +63,7 @@
 }
 
 .sprite {
+  image-rendering: crisp-edges;
   image-rendering: pixelated;
   background-repeat: no-repeat;
 }

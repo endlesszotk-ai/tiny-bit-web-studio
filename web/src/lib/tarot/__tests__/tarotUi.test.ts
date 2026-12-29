@@ -23,6 +23,7 @@ import {
   buildProvisionalDailyReading,
   buildTarotRequestPayload,
   containsBannedTerm,
+  getAiSkippedNotice,
   getAllowedSpreads,
   getAtlasCell,
   getPreviousStep,
@@ -89,6 +90,36 @@ describe("atlas positions", () => {
     assert.throws(() => getAtlasCell(-1), RangeError);
     assert.throws(() => getAtlasCell(79), RangeError);
     assert.throws(() => getAtlasCell(1.5), RangeError);
+  });
+});
+
+describe("getAiSkippedNotice", () => {
+  it("returns null for gemini readings and specific Thai messages for local fallbacks", () => {
+    const base = buildLocalReading({
+      topic: "work",
+      spread: "three",
+      allowReversed: true,
+      cards: THREE_CARDS,
+      fallbackReason: "unavailable",
+    });
+
+    assert.equal(getAiSkippedNotice({ ...base, source: "gemini" }), null);
+    assert.equal(
+      getAiSkippedNotice({ ...base, source: "local", fallbackReason: "rate_limit" }),
+      "รอบนี้ AI ไม่ได้อ่านคำถาม เพราะใช้ครบโควตาของวันนี้แล้ว คำทำนายนี้เป็นความหมายไพ่ทั่วไปครับ"
+    );
+    assert.equal(
+      getAiSkippedNotice({ ...base, source: "local", fallbackReason: "timeout" }),
+      "รอบนี้ AI ไม่ได้อ่านคำถาม เพราะตอบช้าเกินเวลา คำทำนายนี้เป็นความหมายไพ่ทั่วไปครับ"
+    );
+    assert.equal(
+      getAiSkippedNotice({ ...base, source: "local", fallbackReason: "unavailable" }),
+      "รอบนี้ AI ไม่ได้อ่านคำถาม เพราะเชื่อมต่อไม่ได้ชั่วคราว คำทำนายนี้เป็นความหมายไพ่ทั่วไปครับ"
+    );
+    assert.equal(
+      getAiSkippedNotice({ ...base, source: "local", fallbackReason: undefined }),
+      "รอบนี้ AI ไม่ได้อ่านคำถาม เพราะเชื่อมต่อไม่ได้ชั่วคราว คำทำนายนี้เป็นความหมายไพ่ทั่วไปครับ"
+    );
   });
 });
 
@@ -545,7 +576,7 @@ describe("source text invariants", () => {
     const headingHits = tentScene.split("อยากให้ไพ่ช่วยส่องเรื่องไหนครับ").length - 1;
     assert.equal(headingHits, 1);
 
-    assert.equal(TAROT_PORTFOLIO_LABEL, "ดูผลงาน & บริการ ↗");
+    assert.equal(TAROT_PORTFOLIO_LABEL, "ดูพอร์ตผลงาน & QA ↗");
     assert.equal(TAROT_PORTFOLIO_HREF, "/?view=list#work");
 
     const linkPagePath = join(__dirname, "..", "..", "..", "app", "tarot", "TarotLinkPage.tsx");
