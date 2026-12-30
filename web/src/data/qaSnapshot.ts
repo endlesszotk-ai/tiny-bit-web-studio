@@ -7,7 +7,7 @@ const FORMATTED_TEST_COUNT = TEST_COUNT.toLocaleString("en-US");
 export const qaSnapshotHeading = "Engineering & QA Snapshot";
 
 export const qaSnapshotNote =
-  "จำนวนเทสต์และ First Load JS ตรวจจากผลรันเมื่อ 2026-12-30 ส่วน Lighthouse และตัวเลขอื่นอ้างอิงรอบวัดและนับเมื่อ 2026-12-29 ที่ commit 9767acb เป็นผลทดสอบในสภาพควบคุม ไม่ใช่ข้อมูลจากผู้ใช้จริง";
+  "จำนวนเทสต์และ First Load JS ตรวจจากผลรันเมื่อ 2026-12-30 ส่วน Lighthouse วัดเว็บจริงเมื่อ 2026-12-30 ที่ commit a598d79 ตัวเลขอื่นอ้างอิงรอบนับเมื่อ 2026-12-29 ที่ commit 9767acb เป็นผลทดสอบในสภาพควบคุม ไม่ใช่ข้อมูลจากผู้ใช้จริง";
 
 export interface SanitizedArchitectureItem {
   readonly title: string;
@@ -84,7 +84,7 @@ export const qaSnapshotCards: readonly QaSnapshotCard[] = [
       rows: [
         ["เมือง (/) · Mobile", "76", "1.2 วิ", "1.2 วิ"],
         ["เมือง (/) · Desktop", "99", "0.3 วิ", "0.3 วิ"],
-        ["แบบรายการ · Mobile", "90", "1.2 วิ", "1.2 วิ"],
+        ["แบบรายการ · Mobile", "93", "1.2 วิ", "1.2 วิ"],
         ["แบบรายการ · Desktop", "100", "0.4 วิ", "0.4 วิ"],
       ],
     },
