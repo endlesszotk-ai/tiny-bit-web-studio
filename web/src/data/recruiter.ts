@@ -15,7 +15,7 @@ export const proofStripItems: readonly ProofStripItem[] = [
   },
   {
     value: "100 / 100 / 100",
-    label: "Lighthouse A11y · Best Practices · SEO (วัด 2026-12-29 · 9767acb)",
+    label: "Lighthouse A11y · Best Practices · SEO (วัด 2026-12-30 · a598d79)",
   },
   {
     value: "Production",
