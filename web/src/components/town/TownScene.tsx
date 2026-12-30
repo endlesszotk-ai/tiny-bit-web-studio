@@ -3201,13 +3201,15 @@ export default function TownScene({
       dpr = ratio;
       canvas.width = devW;
       canvas.height = devH;
+      ctx.imageSmoothingEnabled = false;
       canvas.style.width = `${devW / dpr}px`;
       canvas.style.height = `${devH / dpr}px`;
       scale = townPixelScale(devW, devH, Math.min(cssW, cssH), isIPad(navigator.userAgent, navigator.maxTouchPoints));
       labelUnit = labelUnitFor(dpr, scale);
       snowW = devW / scale;
       snowH = devH / scale;
-      snow = createSnow(Math.round((snowW * snowH) / 900), snowW, snowH, randRef.current);
+      const snowDensity = touch ? 1800 : 900;
+      snow = createSnow(Math.round((snowW * snowH) / snowDensity), snowW, snowH, randRef.current);
     };
     resize();
     window.addEventListener("resize", resize);
@@ -4532,7 +4534,17 @@ export default function TownScene({
     };
     document.addEventListener("visibilitychange", onVisibility);
     loopSyncRef.current = onVisibility;
-    if (activeRef.current) raf = requestAnimationFrame(frame);
+    if (activeRef.current) {
+      raf = requestAnimationFrame(() => {
+        if (!activeRef.current || document.hidden || feastRef.current === "festival" || feastRef.current === "lantern") {
+          raf = 0;
+          return;
+        }
+        last = performance.now();
+        skipGap = true;
+        raf = requestAnimationFrame(frame);
+      });
+    }
     return () => {
       loopSyncRef.current = () => undefined;
       cancelAnimationFrame(raf);

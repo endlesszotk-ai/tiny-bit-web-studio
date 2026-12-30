@@ -27,7 +27,7 @@ export interface ArchitectureFlowData {
 
 export const productionSystemFlow: ArchitectureFlowData = {
   id: "production-system-flow",
-  heading: "Production System Flow · LINE Ordering × Kradok POS",
+  heading: "System Flow · LINE Ordering × Kradok POS",
   steps: [
     {
       kind: "node",
@@ -40,7 +40,7 @@ export const productionSystemFlow: ArchitectureFlowData = {
       label: "Next.js API Routes",
       branch: {
         id: "lalamove-api",
-        label: "Lalamove API",
+        label: "Lalamove Sandbox API (Fee Estimate)",
         meta: "จัดส่ง",
       },
     },

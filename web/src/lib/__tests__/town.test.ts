@@ -319,7 +319,7 @@ test("canvas ratio: touch screens over the pixel budget drop by a whole factor",
   const { canvasPixelRatio, MAX_TOUCH_CANVAS_PIXELS } = townLogic;
   assert.equal(canvasPixelRatio(1280, 800, 2, true), 1);
   assert.equal(canvasPixelRatio(1280, 800, 2, false), 2);
-  assert.equal(canvasPixelRatio(412, 915, 2.625, true), 2.625);
+  assert.equal(canvasPixelRatio(412, 915, 2.625, true), 1.3125);
   assert.equal(canvasPixelRatio(1280, 800, 0, true), 1);
   assert.equal(canvasPixelRatio(1280, 800, Number.NaN, false), 1);
   const big = canvasPixelRatio(2732, 2048, 2, true);
@@ -1551,7 +1551,7 @@ test("list view: back to town sits beside the CV link, with CV most prominent", 
   assert.ok(!group.includes("กลับไปที่เมือง"), "not among the section links");
   assert.deepEqual(
     [...group.matchAll(/href="(#[^"]+)"/g)].map((m) => m[1]),
-    ["#work", "#engineering-qa", "#about", "#career", "#services"],
+    ["#work", "#engineering-qa", "#about", "#career"],
   );
   const actions = nav.slice(nav.indexOf('className="nav-actions"'));
   assert.ok(actions.indexOf("กลับไปที่เมือง") < actions.indexOf("Tech &amp; AI Product CV (PDF)"));
@@ -1630,6 +1630,14 @@ test("canvasOnCpu: touch tablets and scaled touch screens use CPU, phones and no
   assert.equal(canvasOnCpu(915, 412, 2.625, true), false);
   assert.equal(canvasOnCpu(1280, 800, 2, false), false);
   assert.equal(canvasOnCpu(1280, 800, 0, true), true);
+});
+
+test("canvasPixelRatio caps touch DPR at 2 by integer divisor without flipping phones to CPU", () => {
+  const { canvasPixelRatio, canvasOnCpu } = townLogic;
+  assert.equal(canvasPixelRatio(412, 915, 3, true), 1.5);
+  assert.equal(canvasPixelRatio(412, 915, 2.625, true), 2.625 / 2);
+  assert.equal(canvasPixelRatio(412, 915, 3, false), 3);
+  assert.equal(canvasOnCpu(412, 915, 2.625, true), false);
 });
 
 test("canvases redrawn every frame all use drawsOnCpu and have no bare getContext(\"2d\")", () => {

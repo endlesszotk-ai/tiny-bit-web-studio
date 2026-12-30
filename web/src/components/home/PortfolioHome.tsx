@@ -22,7 +22,7 @@ import { GuildQuestBoard } from "@/components/GuildQuestBoard";
 import { BriefBuilderModal } from "@/components/PortfolioModals";
 import { projects, techCv, type ProjectCaseStudy } from "@/data/portfolio";
 import { REPO_URL } from "@/data/qaSnapshot";
-import { careerListSection, freelanceZoneCopy } from "@/data/recruiter";
+import { careerListSection, freelanceZoneCopy, heroAvailability } from "@/data/recruiter";
 import { bookCopy } from "@/data/stampBook";
 import { projectBriefTopic } from "@/lib/briefTopics";
 import { BUG_HUNT_KEY } from "@/town/bugHunt/questRun";
@@ -39,12 +39,14 @@ import { MobileCliWorkflow } from "./MobileCliWorkflow";
 import { NextTechnicalFocus } from "./NextTechnicalFocus";
 import { ProofStrip } from "./ProofStrip";
 import { QaSnapshot } from "./QaSnapshot";
+import { SanitizedArchFold } from "./SanitizedArchFold";
 import zoneStyles from "./FreelanceZone.module.css";
 import {
   AboutPanel,
   AiWorkflowPanel,
   ContactPanel,
   DEFAULT_BRIEF_TOPIC,
+  FreelanceContactActions,
   IntroPanel,
   PricingPanel,
   ResumePanel,
@@ -114,7 +116,7 @@ export default function PortfolioHome({ initialView = "game" }: { initialView?: 
 
   const scrollToListHash = useCallback((hash: string) => {
     if (!hash) return;
-    if (hash === "guild-quest-board" && questDetailsRef.current) {
+    if ((hash === "services" || hash === "guild-quest-board") && questDetailsRef.current) {
       questDetailsRef.current.open = true;
     }
     window.requestAnimationFrame(() => {
@@ -143,16 +145,21 @@ export default function PortfolioHome({ initialView = "game" }: { initialView?: 
     if (view !== "list") return;
     const onHashChange = () => {
       const hash = window.location.hash.slice(1);
-      if (hash === "guild-quest-board") scrollToListHash(hash);
+      if (hash === "services" || hash === "guild-quest-board") scrollToListHash(hash);
     };
     const onClick = (event: MouseEvent) => {
-      const target = event.target instanceof Element ? event.target.closest('a[href="#guild-quest-board"]') : null;
+      const target =
+        event.target instanceof Element
+          ? event.target.closest('a[href="#services"], a[href="#guild-quest-board"]')
+          : null;
       if (!target) return;
+      const hash = target.getAttribute("href")?.slice(1);
+      if (!hash) return;
       event.preventDefault();
-      if (window.location.hash !== "#guild-quest-board") {
-        window.history.replaceState(null, "", "#guild-quest-board");
+      if (window.location.hash !== `#${hash}`) {
+        window.history.replaceState(null, "", `#${hash}`);
       }
-      scrollToListHash("guild-quest-board");
+      scrollToListHash(hash);
     };
     window.addEventListener("hashchange", onHashChange);
     document.addEventListener("click", onClick);
@@ -352,9 +359,6 @@ export default function PortfolioHome({ initialView = "game" }: { initialView?: 
                   <a className="nav-item" href="#career" onClick={closeMenu}>
                     ประสบการณ์
                   </a>
-                  <a className="nav-item" href="#services" onClick={closeMenu}>
-                    รับงานอิสระ
-                  </a>
                 </div>
                 {/* Back to town sits beside the CV link (Owner, 2026-12-17). */}
                 <div className="nav-actions">
@@ -403,7 +407,7 @@ export default function PortfolioHome({ initialView = "game" }: { initialView?: 
           <section className="world-hero-section compact-hero" aria-labelledby="hero-title">
             <div className="container">
               <div className="world-hero-intro">
-                <IntroPanel headline="h1" />
+                <IntroPanel headline="h1" availability={heroAvailability} />
                 <div className="world-hero-links">
                   <a className="button button-primary" href="#work">
                     ดูผลงาน ({projects.length}) <span aria-hidden="true">↓</span>
@@ -446,6 +450,7 @@ export default function PortfolioHome({ initialView = "game" }: { initialView?: 
               </div>
               <div className="home-list-block" id="engineering-qa">
                 <QaSnapshot level={3} />
+                <SanitizedArchFold />
               </div>
               <div className="home-list-block">
                 <MobileCliWorkflow />
@@ -515,39 +520,39 @@ export default function PortfolioHome({ initialView = "game" }: { initialView?: 
             </section>
           )}
 
-          <div className={zoneStyles.zoneHeadingBar}>
-            <div className="container">
-              <p className={zoneStyles.zoneHeading}>{freelanceZoneCopy.heading}</p>
-            </div>
-          </div>
-
-          <section className="studio-hub-section" id="services" aria-labelledby="services-title">
-            <div className="container">
-              <div className="compact-section-head">
-                <div>
-                  <p className="section-kicker">Services &amp; Pricing Scope</p>
-                  <h2 className="section-title" id="services-title">
-                    ขอบเขตบริการและแพ็กเกจเริ่มต้น
-                  </h2>
-                </div>
-              </div>
-              <PricingPanel level={3} onStartBrief={startBrief} />
-              <div className="home-list-block">
-                <ServicesPanel level={3} />
-              </div>
-            </div>
-          </section>
-
           <div className={zoneStyles.questFoldWrap}>
             <details ref={questDetailsRef} className={zoneStyles.questDetails}>
               <summary className={`container ${zoneStyles.questSummaryWrap}`}>
                 <span className={zoneStyles.questSummaryBar}>
                   <span className={zoneStyles.questSummary}>
-                    <span className={zoneStyles.summaryClosed}>{freelanceZoneCopy.questSummaryClosed}</span>
-                    <span className={zoneStyles.summaryOpen}>{freelanceZoneCopy.questSummaryOpen}</span>
+                    <span className={zoneStyles.summaryClosed}>
+                      <KeepWords text={freelanceZoneCopy.summaryClosed} />
+                    </span>
+                    <span className={zoneStyles.summaryOpen}>
+                      <KeepWords text={freelanceZoneCopy.summaryOpen} />
+                    </span>
                   </span>
                 </span>
               </summary>
+              <section className="studio-hub-section" id="services" aria-labelledby="services-title">
+                <div className="container">
+                  <div className="compact-section-head">
+                    <div>
+                      <p className="section-kicker">Services &amp; Pricing Scope</p>
+                      <h2 className="section-title" id="services-title">
+                        ขอบเขตบริการและแพ็กเกจเริ่มต้น
+                      </h2>
+                    </div>
+                  </div>
+                  <PricingPanel level={3} onStartBrief={startBrief} />
+                  <div className="home-list-block">
+                    <ServicesPanel level={3} />
+                  </div>
+                  <div className="home-list-block compact-footer-actions home-contact-actions">
+                    <FreelanceContactActions onOpenBrief={openBriefDefault} tone="light" />
+                  </div>
+                </div>
+              </section>
               <GuildQuestBoard onStartBrief={startBrief} />
             </details>
           </div>
@@ -560,10 +565,10 @@ export default function PortfolioHome({ initialView = "game" }: { initialView?: 
                 <p className="footer-kicker">Start a Conversation</p>
                 <h2><KeepWords text="ติดต่อเพื่อพูดคุยโอกาสทำงานหรือโปรเจกต์" /></h2>
                 <p className="footer-desc">
-                  ดาวน์โหลด CV ดูโค้ดบน GitHub หรือติดต่อทาง LINE และอีเมลได้ทันที ส่วนงานอิสระมีเครื่องมือเตรียมบรีฟในแถวด้านล่าง
+                  ดาวน์โหลด CV ดูโค้ดบน GitHub หรือติดต่อทาง LINE และอีเมลได้ทันที ส่วนงานอิสระมีเครื่องมือเตรียมบรีฟอยู่ในส่วนบริการรับพัฒนาอิสระ
                 </p>
               </div>
-              <ContactPanel tone="dark" onOpenBrief={openBriefDefault} />
+              <ContactPanel tone="dark" onOpenBrief={openBriefDefault} showFreelanceActions={false} />
             </div>
             <div className="footer-bottom">
               <a className="brand footer-brand" href="#top">

@@ -32,9 +32,9 @@ test("LINE Direct Ordering names its real use at the Owner's own shop (Owner 202
   assert.ok(!line?.whatWasBuilt.some((item) => item.includes("ไม่ระบุชื่อร้าน")));
 });
 
-test("Kradok POS names its real use at the Owner's own shop (Owner 2026-12-29), nothing more", async () => {
+test("Kradok POS names its trial use at the Owner's own shop (Owner 2026-12-29), nothing more", async () => {
   const { projects } = await import("../../data/portfolio.ts");
   const pos = projects.find((p) => p.id === "kradok-pos");
-  assert.equal(pos?.realUse, "พัฒนาและใช้งานจริงในการรับออเดอร์และจัดการหน้าร้าน Kradok Matcha (2025–2026)");
+  assert.equal(pos?.realUse, "ทดลองรับออเดอร์และขายจริงคู่กับ LINE Direct Ordering แล้ว 1–2 วัน ก่อนที่กิจการร้าน Kradok Matcha จะเข้าช่วงพักตัว (เป็นการพักของกิจการร้าน ไม่ใช่ข้อผิดพลาดของระบบ POS) และออกแบบไว้รองรับการใช้งานระยะยาว");
   assert.ok(!pos?.whatWasBuilt.some((item) => item.includes("ไม่ระบุชื่อร้าน")));
 });

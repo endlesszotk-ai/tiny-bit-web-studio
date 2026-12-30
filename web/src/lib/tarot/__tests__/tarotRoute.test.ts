@@ -106,16 +106,25 @@ function validAnswerForCount(count: number): Record<string, unknown> {
 let originalFetch: typeof globalThis.fetch;
 let originalApiKey: string | undefined;
 let originalModel: string | undefined;
+let originalUpstashUrl: string | undefined;
+let originalUpstashToken: string | undefined;
 let originalWarn: typeof console.warn;
+let originalError: typeof console.error;
 
 beforeEach(() => {
   originalFetch = globalThis.fetch;
   originalApiKey = process.env.GEMINI_API_KEY;
   originalModel = process.env.GEMINI_TAROT_MODEL;
+  originalUpstashUrl = process.env.UPSTASH_REDIS_REST_URL;
+  originalUpstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
   originalWarn = console.warn;
+  originalError = console.error;
   process.env.GEMINI_API_KEY = "test-secret-api-key";
   delete process.env.GEMINI_TAROT_MODEL;
+  delete process.env.UPSTASH_REDIS_REST_URL;
+  delete process.env.UPSTASH_REDIS_REST_TOKEN;
   console.warn = () => {};
+  console.error = () => {};
 });
 
 afterEach(() => {
@@ -130,7 +139,18 @@ afterEach(() => {
   } else {
     process.env.GEMINI_TAROT_MODEL = originalModel;
   }
+  if (originalUpstashUrl === undefined) {
+    delete process.env.UPSTASH_REDIS_REST_URL;
+  } else {
+    process.env.UPSTASH_REDIS_REST_URL = originalUpstashUrl;
+  }
+  if (originalUpstashToken === undefined) {
+    delete process.env.UPSTASH_REDIS_REST_TOKEN;
+  } else {
+    process.env.UPSTASH_REDIS_REST_TOKEN = originalUpstashToken;
+  }
   console.warn = originalWarn;
+  console.error = originalError;
 });
 
 describe("POST /api/tarot", () => {
@@ -498,6 +518,9 @@ describe("POST /api/tarot", () => {
   it("falls back to unavailable on API errors, bad JSON, MAX_TOKENS, and forbidden words, without logging question", async () => {
     const warnings: string[] = [];
     console.warn = (...args: unknown[]) => {
+      warnings.push(args.map(String).join(" "));
+    };
+    console.error = (...args: unknown[]) => {
       warnings.push(args.map(String).join(" "));
     };
 

@@ -31,6 +31,7 @@ import {
 import { HARNESS_REPO_URL, REPO_URL } from "@/data/qaSnapshot";
 import { resolveFastworkCta } from "@/lib/cta";
 import { RESUME_PLACEHOLDER } from "@/town/townDialog";
+import proofStyles from "./ProofStrip.module.css";
 
 export type HeadingLevel = 3 | 4;
 
@@ -50,10 +51,15 @@ export const DEFAULT_BRIEF_TOPIC = "Business Website (อ้างอิงเ�
 // ----------------------------------------------------------------- intro
 
 /** Who the studio is: the old hero's role line and lead. */
-export function IntroPanel({ headline }: { headline: "h1" | "p" }) {
+export function IntroPanel({ headline, availability }: { headline: "h1" | "p"; availability?: string }) {
   return (
     <div className="home-intro">
       <p className="hero-role">ศิริโชค พลสุวรรณ (จ๋าย) · AI-First Full-Stack Builder · Open to Full-Time (Bangkok / Hybrid)</p>
+      {availability && (
+        <p className={proofStyles.availability}>
+          <KeepWords text={availability} />
+        </p>
+      )}
       {headline === "h1" ? (
         <h1 id="hero-title" className="world-hero-title">
           พัฒนาเว็บแอปและระบบ AI ที่ใช้งานได้จริงจากโจทย์หน้างาน
@@ -425,9 +431,37 @@ export function ResumePanel() {
 const LINE_URL = "https://line.me/ti/p/~otkjay";
 const INSTAGRAM_URL = "https://www.instagram.com/srcjay.p/";
 
-/** The post office: the old footer's contact block, with the brief helper. */
-export function ContactPanel({ onOpenBrief, tone }: { onOpenBrief: () => void; tone: "dark" | "light" }) {
+export function FreelanceContactActions({ onOpenBrief, tone = "light" }: { onOpenBrief: () => void; tone?: "dark" | "light" }) {
   const fastworkCta = resolveFastworkCta(process.env.NEXT_PUBLIC_FASTWORK_URL);
+  const quietClass = tone === "dark" ? "button button-ghost-dark home-contact-quiet" : "button button-secondary home-contact-quiet";
+  return (
+    <>
+      {fastworkCta.enabled && fastworkCta.href ? (
+        <a className={quietClass} href={fastworkCta.href} target="_blank" rel="noopener noreferrer">
+          ติดต่อผ่าน Fastwork <span aria-hidden="true">↗</span>
+        </a>
+      ) : (
+        <span className="button-disabled-note" aria-label="ลิงก์โปรไฟล์ Fastwork รอการยืนยันจากเจ้าของผลงาน">
+          ลิงก์โปรไฟล์ Fastwork: รอยืนยัน URL จริงก่อนเปิดใช้งาน
+        </span>
+      )}
+      <button type="button" className={quietClass} onClick={onOpenBrief}>
+        เปิดเครื่องมือเตรียมบรีฟงาน <span aria-hidden="true">↗</span>
+      </button>
+    </>
+  );
+}
+
+/** The post office: the old footer's contact block, with the brief helper. */
+export function ContactPanel({
+  onOpenBrief,
+  tone,
+  showFreelanceActions = true,
+}: {
+  onOpenBrief: () => void;
+  tone: "dark" | "light";
+  showFreelanceActions?: boolean;
+}) {
   const primaryBtnClass = tone === "dark" ? "button button-light" : "button button-primary";
   const linkClass = tone === "dark" ? "button button-ghost-dark" : "button button-secondary";
   const quietClass = tone === "dark" ? "button button-ghost-dark home-contact-quiet" : "button button-secondary home-contact-quiet";
@@ -448,18 +482,7 @@ export function ContactPanel({ onOpenBrief, tone }: { onOpenBrief: () => void; t
         </a>
       </div>
       <div className="compact-footer-actions home-contact-actions home-contact-row-secondary">
-        {fastworkCta.enabled && fastworkCta.href ? (
-          <a className={quietClass} href={fastworkCta.href} target="_blank" rel="noopener noreferrer">
-            ติดต่อผ่าน Fastwork <span aria-hidden="true">↗</span>
-          </a>
-        ) : (
-          <span className="button-disabled-note" aria-label="ลิงก์โปรไฟล์ Fastwork รอการยืนยันจากเจ้าของผลงาน">
-            ลิงก์โปรไฟล์ Fastwork: รอยืนยัน URL จริงก่อนเปิดใช้งาน
-          </span>
-        )}
-        <button type="button" className={quietClass} onClick={onOpenBrief}>
-          เปิดเครื่องมือเตรียมบรีฟงาน <span aria-hidden="true">↗</span>
-        </button>
+        {showFreelanceActions && <FreelanceContactActions onOpenBrief={onOpenBrief} tone={tone} />}
         <a className={quietClass} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
           Instagram: srcjay.p <span aria-hidden="true">↗</span>
         </a>

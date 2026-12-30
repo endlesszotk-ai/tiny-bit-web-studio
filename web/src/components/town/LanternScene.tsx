@@ -59,13 +59,16 @@ export default function LanternScene({
     let snow: Flake[] = [];
     const resize = () => {
       const { innerWidth: w, innerHeight: h } = window;
-      const ratio = canvasPixelRatio(w, h, window.devicePixelRatio, window.matchMedia("(any-pointer: coarse)").matches);
+      const touch = window.matchMedia("(any-pointer: coarse)").matches;
+      const ratio = canvasPixelRatio(w, h, window.devicePixelRatio, touch);
       canvas.width = Math.round(w * ratio);
       canvas.height = Math.round(h * ratio);
+      ctx.imageSmoothingEnabled = false;
       scale = computePixelScale(canvas.width, canvas.height, TOWN_TILE, undefined, Math.min(w, h));
+      const snowDensity = touch ? 2200 : 1200;
       snow =
         season === "winter"
-          ? createSnow(Math.round((canvas.width * canvas.height) / scale / scale / 1200), canvas.width / scale, canvas.height / scale, Math.random)
+          ? createSnow(Math.round((canvas.width * canvas.height) / scale / scale / snowDensity), canvas.width / scale, canvas.height / scale, Math.random)
           : [];
     };
     resize();
