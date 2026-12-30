@@ -13,7 +13,7 @@ import {
   buildTarotUserPrompt,
   parseAndValidateTarotAiResponse,
 } from "../../../lib/tarot/tarotPrompt.ts";
-import { createRateLimiter } from "../../../lib/tarot/tarotRateLimit.ts";
+import { createTarotQuota } from "../../../lib/tarot/tarotQuota.ts";
 
 export const maxDuration = 60;
 
@@ -22,16 +22,7 @@ const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
 const GEMINI_TIMEOUT_MS = 30_000;
 const THINKING_TOKEN_ALLOWANCE = 2048;
 
-const RATE_LIMIT_MAX_REQUESTS = 20;
-const RATE_LIMIT_WINDOW_MS = 24 * 60 * 60 * 1000;
-const RATE_LIMIT_MAX_KEYS = 5000;
-
-// In-memory rate limit is per server instance, so this is best effort.
-const rateLimiter = createRateLimiter({
-  limit: RATE_LIMIT_MAX_REQUESTS,
-  windowMs: RATE_LIMIT_WINDOW_MS,
-  maxKeys: RATE_LIMIT_MAX_KEYS,
-});
+const tarotQuota = createTarotQuota();
 
 const VALID_TOPICS: ReadonlySet<string> = new Set([
   "today",
@@ -161,11 +152,38 @@ function extractGeminiCandidateText(payload: unknown): {
   return { text: joined.length > 0 ? joined : null, finishReason };
 }
 
-function warnGeminiFailure(reason: string, status?: number): void {
-  if (status !== undefined) {
-    console.warn(`[tarot] fallback=${reason} status=${status}`);
+type TarotFallbackLogReason =
+  | "timeout"
+  | "rate_limited"
+  | "global_cap"
+  | "upstream_error"
+  | "schema_invalid";
+
+interface TarotFallbackLogEvent {
+  event: "tarot_fallback";
+  reason: TarotFallbackLogReason;
+  detail: string;
+  status?: number;
+  store?: "upstash" | "memory";
+}
+
+function logFallback(
+  reason: TarotFallbackLogReason,
+  detail: string,
+  extra: { status?: number; store?: "upstash" | "memory" } = {}
+): void {
+  const payload: TarotFallbackLogEvent = {
+    event: "tarot_fallback",
+    reason,
+    detail,
+    ...(extra.status !== undefined ? { status: extra.status } : {}),
+    ...(extra.store !== undefined ? { store: extra.store } : {}),
+  };
+  const line = JSON.stringify(payload);
+  if (reason === "upstream_error") {
+    console.error(line);
   } else {
-    console.warn(`[tarot] fallback=${reason}`);
+    console.warn(line);
   }
 }
 
@@ -211,12 +229,23 @@ export async function POST(request: Request): Promise<Response> {
 
   const apiKey = process.env.GEMINI_API_KEY?.trim() ?? "";
   if (apiKey.length === 0) {
+    logFallback("upstream_error", "missing_api_key");
     return localResponse(validated, "unavailable");
   }
 
   const clientIp = getClientIp(request);
-  if (!rateLimiter.tryConsume(clientIp, Date.now())) {
-    return localResponse(validated, "rate_limit");
+  const quota = await tarotQuota.consume(clientIp, Date.now());
+  if (!quota.allowed) {
+    if (quota.reason === "rate_limited") {
+      logFallback("rate_limited", "per_ip_limit", { store: quota.store });
+      return localResponse(validated, "rate_limit");
+    }
+    if (quota.reason === "global_cap") {
+      logFallback("global_cap", "global_daily_cap", { store: quota.store });
+      return localResponse(validated, "unavailable");
+    }
+    logFallback("upstream_error", "quota_store", { store: quota.store });
+    return localResponse(validated, "unavailable");
   }
 
   const normalizedCards = [...validated.cards]
@@ -281,7 +310,7 @@ export async function POST(request: Request): Promise<Response> {
     });
 
     if (!res.ok) {
-      warnGeminiFailure("http_error", res.status);
+      logFallback("upstream_error", "http_error", { status: res.status });
       return localResponse(validated, "unavailable");
     }
 
@@ -290,33 +319,33 @@ export async function POST(request: Request): Promise<Response> {
     try {
       geminiPayload = JSON.parse(rawResponseText);
     } catch {
-      warnGeminiFailure("invalid_gemini_json");
+      logFallback("schema_invalid", "invalid_gemini_json");
       return localResponse(validated, "unavailable");
     }
 
     const { text, finishReason } = extractGeminiCandidateText(geminiPayload);
     if (finishReason !== "STOP") {
-      warnGeminiFailure("finish_reason");
+      logFallback("schema_invalid", "finish_reason");
       return localResponse(validated, "unavailable");
     }
     if (text === null) {
-      warnGeminiFailure("empty_text");
+      logFallback("schema_invalid", "empty_text");
       return localResponse(validated, "unavailable");
     }
 
     const reading = parseAndValidateTarotAiResponse(text, grounding);
     if (reading === null) {
-      warnGeminiFailure("validation_failed");
+      logFallback("schema_invalid", "validation_failed");
       return localResponse(validated, "unavailable");
     }
 
     return jsonNoStore(reading, 200);
   } catch {
     if (timedOut) {
-      warnGeminiFailure("timeout");
+      logFallback("timeout", "gemini_timeout");
       return localResponse(validated, "timeout");
     }
-    warnGeminiFailure("network_error");
+    logFallback("upstream_error", "network_error");
     return localResponse(validated, "unavailable");
   } finally {
     clearTimeout(timeoutId);

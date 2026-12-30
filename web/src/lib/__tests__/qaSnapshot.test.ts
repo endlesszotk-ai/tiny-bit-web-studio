@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { AA_LARGE, contrastRatio } from "../contrast.ts";
-import { REPO_URL, lighthouseBand, qaSnapshotCards } from "../../data/qaSnapshot.ts";
+import { REPO_URL, TEST_COUNT, lighthouseBand, qaSnapshotCards } from "../../data/qaSnapshot.ts";
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 
@@ -52,10 +52,28 @@ test("qa breakdown counts sum matches headline metric value", () => {
 test("qa breakdown counts are in the Owner-approved order", () => {
   const qa = qaSnapshotCards.find((card) => card.id === "qa");
   assert.ok(qa?.breakdown, "qa card has breakdown");
+  assert.equal(qa.breakdown.length, 3);
   assert.deepEqual(
     qa.breakdown.map((item) => item.count),
-    [188, 117, 78, 27, 333, 343],
+    [312, 677, 112],
   );
+});
+
+test("README.md and docs/cv/tech-cv.html contain the formatted TEST_COUNT", (t) => {
+  const expected = TEST_COUNT.toLocaleString("en-US");
+  const targets = [
+    new URL("../../../../README.md", import.meta.url),
+    new URL("../../../../docs/cv/tech-cv.html", import.meta.url),
+  ];
+  const existing = targets.filter((url) => existsSync(url));
+  if (existing.length === 0) {
+    t.skip("README.md and docs/cv/tech-cv.html not present");
+    return;
+  }
+  for (const url of existing) {
+    const content = readFileSync(url, "utf8");
+    assert.ok(content.includes(expected), `${url.pathname} must include ${expected}`);
+  }
 });
 
 test("list view has #engineering-qa nav link and matching anchor id", () => {
@@ -64,7 +82,7 @@ test("list view has #engineering-qa nav link and matching anchor id", () => {
   assert.match(home, /id="engineering-qa"/);
 });
 
-test("list view places #about before #services and #engineering-qa nav link before #services", () => {
+test("list view places #about before folded #services and omits #services from nav", () => {
   const home = read("components/home/PortfolioHome.tsx");
   const workIdx = home.indexOf('id="work"');
   const aboutIdx = home.indexOf('id="about"');
@@ -75,10 +93,11 @@ test("list view places #about before #services and #engineering-qa nav link befo
   assert.ok(workIdx < aboutIdx && aboutIdx < servicesIdx, "section order is #work < #about < #services");
 
   const eqNavIdx = home.indexOf('href="#engineering-qa"');
-  const servicesNavIdx = home.indexOf('href="#services"');
+  const careerNavIdx = home.indexOf('href="#career"');
   assert.ok(eqNavIdx !== -1, 'href="#engineering-qa" found');
-  assert.ok(servicesNavIdx !== -1, 'href="#services" found');
-  assert.ok(eqNavIdx < servicesNavIdx, 'href="#engineering-qa" appears before first href="#services"');
+  assert.ok(careerNavIdx !== -1, 'href="#career" found');
+  assert.ok(eqNavIdx < careerNavIdx, 'href="#engineering-qa" appears before href="#career"');
+  assert.equal(home.includes('<a className="nav-item" href="#services"'), false, "#services removed from nav");
 });
 
 test("performance band markers meet 3:1 contrast against table backgrounds", () => {

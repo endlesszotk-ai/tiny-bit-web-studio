@@ -25,7 +25,6 @@ test("list view section order is recruiter-first", () => {
     main.indexOf('id="about"'),
     main.indexOf('id="career"'),
     main.indexOf('id="gallery"'),
-    main.indexOf("freelanceZoneCopy.heading"),
     main.indexOf('id="services"'),
     main.indexOf("<GuildQuestBoard"),
   ];
@@ -47,7 +46,6 @@ test("list view header nav anchors follow recruiter-first order", () => {
     'href="#engineering-qa"',
     'href="#about"',
     'href="#career"',
-    'href="#services"',
   ];
   let prev = -1;
   for (const anchor of anchors) {
@@ -56,6 +54,7 @@ test("list view header nav anchors follow recruiter-first order", () => {
     assert.ok(idx > prev, `${anchor} out of order`);
     prev = idx;
   }
+  assert.equal(nav.includes('href="#services"'), false, "#services removed from nav");
 });
 
 test("inside #about, recruiter blocks appear in the planned order", () => {
@@ -94,15 +93,19 @@ test("proof strip has 4 items and derives automated tests value from qaSnapshotC
   assert.equal(proofStripItems[3].value, "Multi-Model");
 });
 
-test("quest board sits inside a closed native details element in list view", () => {
+test("services and quest board sit inside a closed native details element in list view", () => {
   const home = read("components/home/PortfolioHome.tsx");
   const detailsMatch = home.match(/<details\b[^>]*>([\s\S]*?)<\/details>/);
-  assert.ok(detailsMatch, "expected a <details> wrapper for GuildQuestBoard");
+  assert.ok(detailsMatch, "expected a <details> wrapper for services and GuildQuestBoard");
   const openTag = detailsMatch[0].slice(0, detailsMatch[0].indexOf(">") + 1);
   assert.doesNotMatch(openTag, /\bopen\b/, "<details> must be closed by default");
+  assert.match(detailsMatch[1], /id="services"/);
   assert.match(detailsMatch[1], /<GuildQuestBoard onStartBrief=\{startBrief\} \/>/);
-  assert.equal(freelanceZoneCopy.questSummaryClosed, "เปิดดูบอร์ดเลือก Quest & ประเมินขอบเขตงาน");
-  assert.equal(freelanceZoneCopy.questSummaryOpen, "ปิดบอร์ดเลือก Quest");
+  assert.equal(
+    freelanceZoneCopy.summaryClosed,
+    "บริการรับพัฒนาอิสระ & บอร์ดประเมินขอบเขตงาน (Tiny Bit Web Studio — คลิกเพื่อเปิดดู)",
+  );
+  assert.equal(freelanceZoneCopy.summaryOpen, "ปิดส่วนบริการรับพัฒนาอิสระ");
 });
 
 test("CvChoice places Tech & AI Product CV primary before Coffee & F&B Resume secondary", () => {

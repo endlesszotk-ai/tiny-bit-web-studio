@@ -15,11 +15,11 @@ export const proofStripItems: readonly ProofStripItem[] = [
   },
   {
     value: "100 / 100 / 100",
-    label: "Lighthouse A11y · Best Practices · SEO",
+    label: "Lighthouse A11y · Best Practices · SEO (วัด 2026-12-29 · 9767acb)",
   },
   {
     value: "Production",
-    label: "LINE LIFF & Kradok POS ใช้งานจริง",
+    label: "LINE LIFF ใช้งานจริง · Kradok POS ทดลองขายจริง",
   },
   {
     value: "Multi-Model",
@@ -27,12 +27,22 @@ export const proofStripItems: readonly ProofStripItem[] = [
   },
 ];
 
+export const heroAvailability = "พร้อมเริ่มงานได้ทันที (สัญญาชั่วคราวที่ The Decaf ยืดหยุ่นได้)";
+
+export const heroTechStack: readonly string[] = [
+  "TypeScript",
+  "Next.js",
+  "React",
+  "Supabase / PostgreSQL",
+  "LINE LIFF",
+  "Gemini / Claude API",
+];
+
 export const mobileCliWorkflow = {
   heading: "Production-Grade Mobile CLI Workflow",
   items: [
     "พัฒนาโปรเจกต์ทั้งหมดบน Huawei MatePad ผ่าน Termux โดยควบคุมงานจาก Terminal ทั้งหมด",
     "ใช้ Claude Code CLI เป็นตัววางแผน (Orchestrator / Planner / Reviewer) และเรียก agy CLI ผ่าน CLI Wrapper ทำหน้าที่ Scanner (สแกนโค้ด หาจุดแก้ ตรวจ diff) และ Coder (ลงมือแก้โค้ดและเขียนเทสต์)",
-    "รัน lint, typecheck, node:test (1,086 เทสต์) และ build pipeline จาก CLI โดยตรง พิสูจน์ความเข้าใจระบบระดับ low-level วินัยการทำงานผ่าน Terminal และการคุมคุณภาพงานได้จริง แม้ในสภาพแวดล้อมที่มีข้อจำกัดด้านฮาร์ดแวร์",
   ],
 } as const;
 
@@ -67,7 +77,6 @@ export const cvChoiceCopy = {
 } as const;
 
 export const freelanceZoneCopy = {
-  heading: "Freelance & Side Projects · Tiny Bit Web Studio",
-  questSummaryClosed: "เปิดดูบอร์ดเลือก Quest & ประเมินขอบเขตงาน",
-  questSummaryOpen: "ปิดบอร์ดเลือก Quest",
+  summaryClosed: "บริการรับพัฒนาอิสระ & บอร์ดประเมินขอบเขตงาน (Tiny Bit Web Studio — คลิกเพื่อเปิดดู)",
+  summaryOpen: "ปิดส่วนบริการรับพัฒนาอิสระ",
 } as const;

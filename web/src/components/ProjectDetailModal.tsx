@@ -3,8 +3,16 @@
 import { useState } from "react";
 import { KeepWords } from "@/components/KeepWords";
 import type { ProjectCaseStudy } from "@/data/portfolio";
+import {
+  kradokPosProofCaption,
+  kradokPosProofImages,
+  lineOrderingProofCaption,
+  lineOrderingProofImages,
+  lineOrderingProofNote,
+} from "@/data/proof";
 import { ModalShell } from "./ModalShell";
 import { ProjectDemoStage } from "./ProjectDemos";
+import { ProofGallery } from "./ProofGallery";
 
 export type ProjectTab = "demo" | "xray" | "specs";
 
@@ -211,6 +219,19 @@ export function ProjectDetailModal({
                 <h4 className="modal-section-label">SCOPE & DELIVERY</h4>
                 <ul className="modal-list">{project.whatWasBuilt.map((item) => <li key={item}><KeepWords text={item} /></li>)}</ul>
               </div>
+              {project.id === "line-ordering" && (
+                <ProofGallery
+                  images={lineOrderingProofImages}
+                  caption={lineOrderingProofCaption}
+                  note={lineOrderingProofNote}
+                />
+              )}
+              {project.id === "kradok-pos" && (
+                <ProofGallery
+                  images={kradokPosProofImages}
+                  caption={kradokPosProofCaption}
+                />
+              )}
             </section>
           )}
 

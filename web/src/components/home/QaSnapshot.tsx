@@ -138,14 +138,22 @@ export function QaSnapshot({ level = 3 }: { level?: HeadingLevel }) {
               <div className={styles.breakdown}>
                 {card.breakdownHeading && <p className={styles.breakdownHeading}>{card.breakdownHeading}</p>}
                 <ul className={styles.breakdownList}>
-                  {card.breakdown.map((item) => (
-                    <li key={item.label} className={styles.breakdownItem}>
-                      <span>
-                        <KeepWords text={item.label} />
-                      </span>
-                      <span className={styles.breakdownCount}>{item.count.toLocaleString("en-US")}</span>
-                    </li>
-                  ))}
+                  {(() => {
+                    const total = card.breakdown.reduce((acc, entry) => acc + entry.count, 0);
+                    return card.breakdown.map((item) => {
+                      const pct = total > 0 ? Math.round((item.count / total) * 100) : 0;
+                      return (
+                        <li key={item.label} className={styles.breakdownItem}>
+                          <span>
+                            <KeepWords text={item.label} />
+                          </span>
+                          <span className={styles.breakdownCount}>
+                            {`${item.count.toLocaleString("en-US")} (${pct}%)`}
+                          </span>
+                        </li>
+                      );
+                    });
+                  })()}
                 </ul>
               </div>
             )}

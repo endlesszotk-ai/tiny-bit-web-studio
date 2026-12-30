@@ -543,15 +543,19 @@ export const PHONE_SHORT_SIDE_CSS = 600;
 export const MAX_TOUCH_CANVAS_PIXELS = 3_000_000;
 
 /**
- * Canvas pixels per CSS px. A touch screen over the budget divides its device
- * pixel ratio by a whole number, so each canvas pixel still covers exactly
- * k x k device pixels and the art stays crisp.
+ * Canvas pixels per CSS px. A touch screen caps its ratio at 2 and stays
+ * within the pixel budget by dividing its device pixel ratio by a whole
+ * number, so each canvas pixel still covers exactly k x k device pixels and
+ * the art stays crisp.
  */
 export function canvasPixelRatio(cssW: number, cssH: number, devicePixelRatio: number, touch: boolean): number {
   const ratio = devicePixelRatio > 0 ? devicePixelRatio : 1;
+  if (!touch) return ratio;
   const pixels = cssW * cssH * ratio * ratio;
-  if (!touch || pixels <= MAX_TOUCH_CANVAS_PIXELS) return ratio;
-  return ratio / Math.ceil(Math.sqrt(pixels / MAX_TOUCH_CANVAS_PIXELS));
+  const budgetDivisor = pixels <= MAX_TOUCH_CANVAS_PIXELS ? 1 : Math.ceil(Math.sqrt(pixels / MAX_TOUCH_CANVAS_PIXELS));
+  const capDivisor = Math.ceil(ratio / 2);
+  const divisor = Math.max(budgetDivisor, capDivisor);
+  return divisor === 1 ? ratio : ratio / divisor;
 }
 
 /**
@@ -561,7 +565,7 @@ export function canvasPixelRatio(cssW: number, cssH: number, devicePixelRatio: n
 export function canvasOnCpu(cssW: number, cssH: number, devicePixelRatio: number, touch: boolean): boolean {
   if (!touch) return false;
   const ratio = devicePixelRatio > 0 ? devicePixelRatio : 1;
-  return Math.min(cssW, cssH) >= PHONE_SHORT_SIDE_CSS || canvasPixelRatio(cssW, cssH, devicePixelRatio, touch) < ratio;
+  return Math.min(cssW, cssH) >= PHONE_SHORT_SIDE_CSS || cssW * cssH * ratio * ratio > MAX_TOUCH_CANVAS_PIXELS;
 }
 
 /**

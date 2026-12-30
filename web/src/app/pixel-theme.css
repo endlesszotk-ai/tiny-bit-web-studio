@@ -1400,3 +1400,9 @@ main {
 .home-cv-list p {
   margin: 6px 0 0;
 }
+
+/* Freelance fold sits on the light canvas, so the disabled Fastwork note needs ink. */
+#services .button-disabled-note {
+  color: var(--ink);
+  border-color: var(--ink);
+}

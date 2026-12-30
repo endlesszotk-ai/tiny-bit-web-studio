@@ -19,6 +19,12 @@ web/build/
 web/next-env.d.ts
 web/*.tsbuildinfo
 
+# Playwright
+test-results/
+playwright-report/
+web/test-results/
+web/playwright-report/
+
 # editor and OS
 .DS_Store
 .vscode/

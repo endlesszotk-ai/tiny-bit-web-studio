@@ -18,8 +18,8 @@ test("every project has non-empty quick summary fields", () => {
   }
 });
 
-test("production system flow defines expected heading, node labels, order, and Lalamove branch", () => {
-  assert.equal(productionSystemFlow.heading, "Production System Flow · LINE Ordering × Kradok POS");
+test("system flow defines expected heading, node labels, order, and Lalamove branch", () => {
+  assert.equal(productionSystemFlow.heading, "System Flow · LINE Ordering × Kradok POS");
   assert.deepEqual(
     productionSystemFlow.steps.map((step) => (step.kind === "node" ? step.label : step.label)),
     [
@@ -33,7 +33,7 @@ test("production system flow defines expected heading, node labels, order, and L
   assert.equal(apiStep.kind, "node");
   assert.deepEqual(apiStep.branch, {
     id: "lalamove-api",
-    label: "Lalamove API",
+    label: "Lalamove Sandbox API (Fee Estimate)",
     meta: "จัดส่ง",
   });
 });
